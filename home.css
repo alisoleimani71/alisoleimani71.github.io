@@ -103,3 +103,14 @@ body{background:radial-gradient(ellipse at 86% 20%,#ddf0ef 0,transparent 48%),va
 @media(max-width:850px){.bring{width:calc(100% - 44px)}}
 @media(max-width:680px){.bring{width:calc(100% - 32px)}.facts>div:nth-child(even){border:1px solid var(--line);padding:17px 19px}.bring-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bring-grid article{padding:12px}.contact.wrap{align-items:stretch;gap:18px}}
 @media(max-width:360px){.bring-grid{grid-template-columns:1fr}}
+
+/* Four contact and profile shortcuts in the homepage masthead. */
+.masthead-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:310px}
+.masthead-shortcut{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:1px solid #d5e5ec;border-radius:9px;background:#fff;color:#103349;font-size:12px;font-weight:700;line-height:1.2}
+.masthead-shortcut svg{width:18px;height:18px;flex:none;color:#08707a}
+.masthead-shortcut:hover{background:#e8f4f4;border-color:#94c2c9;color:#0b4b55}
+.masthead-shortcut-primary{background:#071d32;border-color:#071d32;color:#fff}
+.masthead-shortcut-primary svg{color:#c1eeee}
+.masthead-shortcut-primary:hover{background:#105268;border-color:#105268;color:white}
+@media(max-width:850px){.masthead-actions{min-width:0;width:min(100%,390px)}}
+@media(max-width:360px){.masthead-shortcut{font-size:11px;gap:6px;padding:7px}.masthead-shortcut svg{width:15px;height:15px}}
