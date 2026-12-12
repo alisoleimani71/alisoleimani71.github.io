@@ -122,3 +122,5 @@ body{background:radial-gradient(ellipse at 86% 20%,#ddf0ef 0,transparent 48%),va
 .contact.wrap .signature img{height:auto;max-height:70px}
 @media(max-width:680px){.contact.wrap .contact-details{flex:auto;max-width:none}.contact.wrap .signature{width:190px;padding:15px}}
 @media(max-width:360px){.contact.wrap .contact-actions{grid-template-columns:1fr}}
+
+.masthead-case-link{display:inline-block;margin-top:8px;color:#085666;font-weight:800;text-decoration:underline;text-underline-offset:3px}.masthead-bio .masthead-case-link span{display:inline}
