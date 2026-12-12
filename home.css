@@ -86,3 +86,20 @@ body{background:radial-gradient(ellipse at 86% 20%,#ddf0ef 0,transparent 48%),va
  .masthead-bio{font-size:13px}.masthead-bio strong{font-size:14px}.masthead-summary{gap:14px}
  .focus-cards{grid-template-columns:1fr;gap:7px;margin:12px auto 22px}.focus-cards article{padding:9px 12px}.focus-cards strong{font-size:13px;margin-top:4px}
 }
+
+/* Framed sections below the profile masthead */
+.facts{border:0;padding:0;gap:14px;margin:0 auto 24px}
+.facts>div,.facts>div+div{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 19px;min-width:0}
+.bring{width:min(1184px,calc(100% - 88px));margin:0 auto 24px;border:1px solid var(--line);border-radius:19px;background:#e4f0f3;padding:clamp(20px,3vw,34px)}
+.bring>.wrap{width:100%;margin:0}
+.bring-grid{gap:14px}
+.bring-grid article{min-width:0;border:1px solid var(--line);border-radius:13px;padding:15px 16px 16px;background:white}
+.bring-grid h3{margin:11px 0 7px}
+.contact.wrap{background:white;border:1px solid var(--line);border-radius:19px;padding:clamp(20px,3vw,34px);margin:0 auto 25px;align-items:center}
+.contact.wrap h2{margin:0 0 14px}
+.contact.wrap .signature{background:#edf5f7;border:1px solid var(--line);border-radius:12px;max-width:100%}
+.contact.wrap>div:first-child{min-width:0}
+.contact.wrap .email{overflow-wrap:anywhere;gap:12px}
+@media(max-width:850px){.bring{width:calc(100% - 44px)}}
+@media(max-width:680px){.bring{width:calc(100% - 32px)}.facts>div:nth-child(even){border:1px solid var(--line);padding:17px 19px}.bring-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bring-grid article{padding:12px}.contact.wrap{align-items:stretch;gap:18px}}
+@media(max-width:360px){.bring-grid{grid-template-columns:1fr}}
