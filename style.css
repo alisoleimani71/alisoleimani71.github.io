@@ -389,3 +389,11 @@ body.portfolio-palette{--green:#08707a;--green2:#128591;--dark:#071e32;--soft:#e
 .portfolio-framed .focus-primary a{color:#085666;text-decoration:underline;text-underline-offset:2px}
 .portfolio-framed .skill-primary p+p{margin-top:7px}
 #kukuk-project{scroll-margin-top:95px}
+
+.portfolio-projects{margin-top:30px}
+.portfolio-projects>h3{margin:0 0 12px;font-size:19px}
+.portfolio-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.portfolio-project-grid article{min-width:0;background:#fff;border:1px solid #cddfe9;border-radius:12px;padding:14px}
+.portfolio-project-grid h4{margin:0 0 6px;font-size:15px;line-height:1.28;color:#0b2136;overflow-wrap:anywhere}
+.portfolio-project-grid p{margin:0;font-size:13px;line-height:1.55;color:#40586a}
+@media(max-width:680px){.portfolio-project-grid{grid-template-columns:minmax(0,1fr)}}
