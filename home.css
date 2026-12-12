@@ -29,3 +29,10 @@
  .brand-banner__copy strong{font:800 clamp(1.35rem,6.6vw,2.05rem)/1.13 Manrope,sans-serif;letter-spacing:-.04em}
  .brand-banner__copy span{font-size:.77rem;line-height:1.55;color:#d4e7ef;margin-top:8px}
 }
+
+/* Portrait overlay: separate image so the banner artwork remains unchanged. */
+.brand-banner__portrait{position:absolute;z-index:1;left:5%;bottom:10%;width:clamp(74px,13%,154px);aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border:2px solid rgba(224,251,249,.9);border-radius:8px 8px 24px 8px;box-shadow:0 10px 24px rgba(0,12,24,.42)}
+.hero{display:block;max-width:1240px}
+.hero .roles{display:block;max-width:1000px;margin:0;font-size:clamp(20px,2.4vw,31px);text-wrap:pretty}
+.role-availability{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--green);font-size:13px;font-weight:700}
+@media(max-width:700px){.brand-banner__portrait{left:5%;bottom:9%;width:clamp(50px,17%,95px);border-radius:5px 5px 14px 5px}.hero .roles{font-size:clamp(18px,4.7vw,23px)}}
