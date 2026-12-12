@@ -36,3 +36,53 @@
 .hero .roles{display:block;max-width:1000px;margin:0;font-size:clamp(20px,2.4vw,31px);text-wrap:pretty}
 .role-availability{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--green);font-size:13px;font-weight:700}
 @media(max-width:700px){.brand-banner__portrait{left:5%;bottom:9%;width:clamp(50px,17%,95px);border-radius:5px 5px 14px 5px}.hero .roles{font-size:clamp(18px,4.7vw,23px)}}
+
+/* Compact bilingual homepage masthead */
+body{background:radial-gradient(ellipse at 86% 20%,#ddf0ef 0,transparent 48%),var(--paper)}
+.wrap{width:min(1184px,calc(100% - 88px))}
+.nav{height:80px;border-bottom:0}
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand-mark{height:32px;width:32px;display:grid;place-items:center;border-radius:9px;background:#071d32;color:#fff;letter-spacing:0;font-size:11px}
+.languages{border:1px solid #d5e4e9;border-radius:100px;padding:7px 10px;background:#edf5f7}
+.masthead{position:relative;background:#fff;border:1px solid #d3e2ea;border-radius:23px;box-shadow:0 6px 0 #d9e8ee;margin-top:3px}
+.masthead-banner{height:clamp(170px,20vw,249px);position:relative}
+.masthead-art{height:100%;overflow:hidden;border-radius:22px 22px 0 0;background:#071d32}
+.masthead-cover{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.masthead-portrait{position:absolute;z-index:2;left:28px;bottom:-57px;width:126px;height:133px;box-sizing:border-box;object-fit:cover;object-position:center 30%;border:4px solid white;border-radius:18px;box-shadow:0 5px 0 #17394c}
+.masthead-slogan{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.masthead-body{padding:73px 34px 30px}
+.masthead-identity{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.masthead .eyebrow{color:var(--green)}
+.masthead h1{font-size:clamp(42px,5.6vw,57px);font-weight:800;letter-spacing:-.06em;line-height:1;margin:13px 0 0}
+.masthead-availability{display:inline-flex;align-items:center;gap:7px;border-radius:100px;padding:8px 12px;color:#0b6252;background:#e6f4f0;border:1px solid #c7e9dc;font-size:11px;font-weight:700;line-height:1.35;margin:5px 0 0}
+.masthead-availability .dot{background:#0b6252}
+.masthead-roles{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:17px 0 13px}
+.masthead-roles li{padding:8px 11px;background:#edf5f7;border:1px solid #d6e8ec;border-radius:8px;color:#18495b;font-weight:700;font-size:13px;line-height:1.35}
+.masthead-roles li:first-child{background:#071d32;border-color:#071d32;color:#fff}
+.masthead-summary{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.masthead-bio{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.masthead-bio strong,.masthead-bio span{display:block}
+.masthead-bio strong{font-size:16px;color:var(--ink);margin-bottom:5px}
+.masthead-actions{display:flex;gap:9px;flex-wrap:wrap}
+.masthead-actions .button{border-radius:9px;padding:11px 14px;gap:8px;white-space:nowrap}
+.masthead-secondary{background:#fff;border:1px solid var(--line);color:#103349}
+.focus-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px auto 28px}
+.focus-cards article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 19px}
+.focus-cards small{display:block;color:var(--green);font-weight:800;font-size:10px;letter-spacing:.11em}
+.focus-cards strong{display:block;margin-top:6px;line-height:1.3;font-size:16px}
+@media(max-width:850px){.wrap{width:calc(100% - 44px)}.masthead-summary{flex-direction:column;align-items:flex-start}}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 32px)}.nav{height:60px}.brand{gap:7px}.brand-mark{width:27px;height:27px}
+ .nav nav>a{display:none!important}.nav nav{gap:0}
+ .masthead{border-radius:18px}.masthead-banner{height:140px}.masthead-art{border-radius:17px 17px 0 0;position:relative;isolation:isolate}
+ .masthead-art:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 18%,#071d32 62%)}
+ .masthead-cover{position:absolute;max-width:none;width:110%;height:auto;min-height:100%;object-fit:cover;object-position:0 50%;left:0;top:50%;transform:translateY(-50%)}
+ .masthead-slogan{clip-path:none;white-space:normal;overflow:visible;width:48%;height:auto;right:13px;top:35px;color:white}
+ .masthead-slogan small{display:block;text-transform:uppercase;font-size:8px;font-weight:800;color:#a8e4de;letter-spacing:.05em;margin-bottom:6px}
+ .masthead-slogan strong{display:block;font:800 clamp(21px,5.8vw,28px)/1.02 Manrope,sans-serif;letter-spacing:-.04em}
+ .masthead-portrait{left:16px;bottom:-32px;width:85px;height:94px;border-radius:13px;box-shadow:none;border-width:3px}
+ .masthead-body{padding:43px 16px 21px}.masthead-identity{display:block}.masthead h1{font-size:clamp(34px,10.5vw,43px);margin:10px 0 12px}
+ .masthead-availability{margin:0;font-size:10px;padding:6px 9px}.masthead-roles{gap:6px;margin-top:13px}.masthead-roles li{font-size:11px;padding:6px 8px}
+ .masthead-bio{font-size:13px}.masthead-bio strong{font-size:14px}.masthead-summary{gap:14px}
+ .focus-cards{grid-template-columns:1fr;gap:7px;margin:12px auto 22px}.focus-cards article{padding:9px 12px}.focus-cards strong{font-size:13px;margin-top:4px}
+}
