@@ -17,6 +17,27 @@
 
 
 
+<script>
+window.portfolioAnalyticsPayload = function (type, payload) {
+  if (navigator.globalPrivacyControl === true) return false;
+  function clean(value, keepCampaign) {
+    if (!value) return value;
+    try {
+      const url = new URL(value, location.origin);
+      if (!/^https?:$/.test(url.protocol)) return '';
+      const utm = new URLSearchParams();
+      if (keepCampaign) for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+        const tag = url.searchParams.get(key);
+        if (tag && /^[A-Za-z0-9._-]{1,60}$/.test(tag)) utm.set(key, tag);
+      }
+      if (!keepCampaign) return url.origin;
+      return url.pathname + (utm.size ? '?' + utm : '');
+    } catch { return ''; }
+  }
+  return {...payload, url: clean(payload.url, true), referrer: clean(payload.referrer, false)};
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="site-header"><div class="container nav">
@@ -102,9 +123,9 @@
 
 <section class="contact contact-large about-contact" id="contact"><div class="container about-contact-layout">
 <div><div class="contact-heading"><div class="section-kicker">KONTAKT</div><h2>Kontakt</h2><p>Ich lebe in Köln und suche Werkstudententätigkeiten oder Praktika rund um KI-Workflows, Einkauf, Supply Chain und Projektkoordination.</p></div>
-<div class="about-shortcuts" role="group" aria-label="Kontaktlinks"><a class="about-shortcut about-shortcut-primary" href="index-de.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg><span>Zur Startseite</span></a><a class="about-shortcut" href="https://www.linkedin.com/in/alisoleimani-de/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6m4 0v-6m0 3a2 2 0 0 1 4 0v3M8 8h.01"/></svg><span>LinkedIn-Profil</span></a><a class="about-shortcut" href="mailto:alisoleimani71@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>E-Mail senden</span></a><a class="about-shortcut" href="https://www.linkedin.com/messaging/compose/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA&amp;recipient=ACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H10l-5 2v-3a7.5 7.5 0 1 1 6-14h2.5a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M8 11.5h8"/></svg><span>LinkedIn-Nachricht</span></a></div></div>
+<div class="about-shortcuts" role="group" aria-label="Kontaktlinks"><a class="about-shortcut about-shortcut-primary" href="index-de.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg><span>Zur Startseite</span></a><a class="about-shortcut" href="https://www.linkedin.com/in/alisoleimani-de/" target="_blank" rel="noopener" data-umami-event="contact-linkedin-profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6m4 0v-6m0 3a2 2 0 0 1 4 0v3M8 8h.01"/></svg><span>LinkedIn-Profil</span></a><a class="about-shortcut" href="mailto:alisoleimani71@gmail.com" data-umami-event="contact-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>E-Mail senden</span></a><a class="about-shortcut" href="https://www.linkedin.com/messaging/compose/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA&amp;recipient=ACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA" target="_blank" rel="noopener" data-umami-event="contact-linkedin-message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H10l-5 2v-3a7.5 7.5 0 1 1 6-14h2.5a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M8 11.5h8"/></svg><span>LinkedIn-Nachricht</span></a></div></div>
 <div class="signature-panel"><img src="assets/logo/ali-signature.png" alt="Unterschrift von Ali Soleimani" loading="lazy"></div>
 </div></section>
 </main>
-<footer><div class="container">© 2026 Ali Soleimani · Köln, Deutschland</div></footer>
+<footer><div class="container">© 2026 Ali Soleimani · Köln, Deutschland</div><small>Diese Seite nutzt Umami für Besucherstatistiken ohne Cookies. <a href="https://umami.is/privacy" rel="noreferrer">Datenschutz bei Umami</a></small></footer>
 </body></html>
