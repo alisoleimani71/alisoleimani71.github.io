@@ -39,6 +39,14 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="portfolio-header.css?v=20261218-shared">
+<style id="about-events-style">
+#seminars .seminar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#seminars .seminar-year,#seminars #marketing-tour .section-kicker{display:block;color:#40586a;font-weight:750;font-size:.74rem;letter-spacing:.04em;margin-bottom:5px}
+#seminars .seminar-cards h3,#seminars #marketing-tour h3{margin:0 0 7px;line-height:1.28}
+#seminars #marketing-tour{margin-top:22px;background:#e4f0f3;border:1px solid #cddfe9;border-radius:12px;padding:17px}
+#seminars #marketing-tour p{margin:0}
+@media(max-width:680px){#seminars .seminar-cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="portfolio-site-header"><div class="psh-inner">
@@ -66,7 +74,6 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <div class="about-intro-links"><a href="#experience">Explore my experience <span aria-hidden="true">↓</span></a><a href="#contact">Contact <span aria-hidden="true">↓</span></a></div></div>
 <figure class="about-portrait"><img src="assets/ali-soleimani-portrait.jpeg" alt="Ali Soleimani"><figcaption><strong>Ali Soleimani</strong><span>Lecturer · Hochschule Fresenius</span></figcaption></figure>
 </div></section>
-<section id="cv" aria-labelledby="cv-title" class="section" style="padding-block:22px"><div class="container"><div style="background:#fff;border:1px solid #d6e0ec;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div class="section-kicker">PUBLIC CV</div><h2 id="cv-title" style="margin:3px 0 0">Download my CV</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="assets/Ali_Soleimani_CV.pdf" download="Ali_Soleimani_CV.pdf" style="border-radius:8px;background:#193d71;color:white;padding:10px 14px;text-decoration:none;font-weight:650">PDF · English</a><a href="assets/Ali_Soleimani_Lebenslauf.pdf" download="Ali_Soleimani_Lebenslauf.pdf" style="border-radius:8px;background:#eef4fb;color:#193d71;padding:10px 14px;text-decoration:none;font-weight:650">PDF · German</a></div></div></div></section>
 <section class="metrics"><div class="container metric-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
 <div><strong>~10</strong><span>Years of professional experience</span></div>
 <div><strong>30+</strong><span>International suppliers</span></div>
@@ -84,7 +91,13 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <p><a class="btn secondary" href="projects.html">Explore all projects ↗</a></p></div>
 </div></section>
 
-<section class="section" id="seminars"><div class="container"><div class="section-head"><div class="section-kicker">EVENTS</div><h2>Industry seminars</h2></div><p>I organized two industry seminars with guest speakers from Germany, on control-system virtualization and the photovoltaic industry.</p><p><a class="btn secondary" href="seminars.html">Explore the seminars ↗</a></p></div></section>
+<section class="section" id="seminars"><div class="container">
+<div class="section-head"><div class="section-kicker">EVENTS</div><h2>Industry seminars</h2></div>
+<div class="portfolio-project-grid seminar-cards"><article><span class="seminar-year">2017</span><h3>Virtualization of Control Systems</h3><p>I organised this seminar on industrial control system virtualization with guest speakers from PLT Networks GmbH. I coordinated the venue, invitations, catering and promotional materials.</p></article>
+<article><span class="seminar-year">2016</span><h3>The Photovoltaic Industry / An Overview</h3><p>I organised this overview of the photovoltaic industry with guest speakers from Centrotherm photovoltaics AG, Viridis.iQ GmbH and RCT Solutions GmbH.</p></article></div>
+<p><a class="btn secondary" href="seminars.html">Explore the seminars ↗</a></p>
+<div id="marketing-tour"><span class="section-kicker">AUGUST–SEPTEMBER 2017 · IRAN</span><h3>30-day marketing tour in Iran</h3><p>I coordinated travel arrangements and on-the-ground logistics for a German company’s 30-day marketing tour in Iran.</p></div>
+</div></section>
 
 <section class="section" id="skills"><div class="container">
 <div class="section-head"><div><div class="section-kicker">SKILLS &amp; LANGUAGES</div><h2>Core capabilities &amp; tools.</h2></div></div>
@@ -129,6 +142,8 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <div><span class="section-kicker">PUBLICATION</span><strong>An investigation on the viscosity reduction of Iranian heavy crude oil through dilution method</strong></div>
 <a href="https://doi.org/10.30492/IJCCE.2020.38039" target="_blank" rel="noopener">Read the paper ↗</a>
 </div></section>
+
+<section id="cv" aria-labelledby="cv-title" class="section" style="padding-block:22px"><div class="container"><div style="background:#fff;border:1px solid #d6e0ec;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div class="section-kicker">PUBLIC CV</div><h2 id="cv-title" style="margin:3px 0 0">Download my CV</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="assets/Ali_Soleimani_CV.pdf" download="Ali_Soleimani_CV.pdf" style="border-radius:8px;background:#193d71;color:white;padding:10px 14px;text-decoration:none;font-weight:650">PDF · English</a><a href="assets/Ali_Soleimani_Lebenslauf.pdf" download="Ali_Soleimani_Lebenslauf.pdf" style="border-radius:8px;background:#eef4fb;color:#193d71;padding:10px 14px;text-decoration:none;font-weight:650">PDF · German</a></div></div></div></section>
 
 <section class="contact contact-large about-contact" id="contact"><div class="container about-contact-layout">
 <div><div class="contact-heading"><div class="section-kicker">CONTACT</div><h2>Get in touch</h2><p>I’m based in Cologne and open to working student roles and internships in AI workflow design, procurement, supply chain and project coordination.</p></div>

@@ -39,6 +39,14 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="portfolio-header.css?v=20261218-shared">
+<style id="about-events-style">
+#seminars .seminar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#seminars .seminar-year,#seminars #marketing-tour .section-kicker{display:block;color:#40586a;font-weight:750;font-size:.74rem;letter-spacing:.04em;margin-bottom:5px}
+#seminars .seminar-cards h3,#seminars #marketing-tour h3{margin:0 0 7px;line-height:1.28}
+#seminars #marketing-tour{margin-top:22px;background:#e4f0f3;border:1px solid #cddfe9;border-radius:12px;padding:17px}
+#seminars #marketing-tour p{margin:0}
+@media(max-width:680px){#seminars .seminar-cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="portfolio-site-header"><div class="psh-inner">
@@ -66,7 +74,6 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <div class="about-intro-links"><a href="#experience">Beruflicher Werdegang <span aria-hidden="true">↓</span></a><a href="#contact">Kontakt <span aria-hidden="true">↓</span></a></div></div>
 <figure class="about-portrait"><img src="assets/ali-soleimani-portrait.jpeg" alt="Ali Soleimani"><figcaption><strong>Ali Soleimani</strong><span>Lehrbeauftragter · Hochschule Fresenius</span></figcaption></figure>
 </div></section>
-<section id="cv" aria-labelledby="cv-title" class="section" style="padding-block:22px"><div class="container"><div style="background:#fff;border:1px solid #d6e0ec;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div class="section-kicker">ÖFFENTLICHER LEBENSLAUF</div><h2 id="cv-title" style="margin:3px 0 0">Meinen Lebenslauf herunterladen</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="assets/Ali_Soleimani_Lebenslauf.pdf" download="Ali_Soleimani_Lebenslauf.pdf" style="border-radius:8px;background:#193d71;color:white;padding:10px 14px;text-decoration:none;font-weight:650">PDF · Deutsch</a><a href="assets/Ali_Soleimani_CV.pdf" download="Ali_Soleimani_CV.pdf" style="border-radius:8px;background:#eef4fb;color:#193d71;padding:10px 14px;text-decoration:none;font-weight:650">PDF · Englisch</a></div></div></div></section>
 <section class="metrics"><div class="container metric-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
 <div><strong>Rund 10</strong><span>Jahre Berufserfahrung</span></div>
 <div><strong>30+</strong><span>Internationale Lieferanten</span></div>
@@ -84,7 +91,13 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <p><a class="btn secondary" href="projects-de.html">Alle Projekte ansehen ↗</a></p></div>
 </div></section>
 
-<section class="section" id="seminars"><div class="container"><div class="section-head"><div class="section-kicker">VERANSTALTUNGEN</div><h2>Fachseminare</h2></div><p>Zwei von mir organisierte Fachseminare mit Gastreferenten aus Deutschland: zur Virtualisierung von Leitsystemen und zur Photovoltaikindustrie.</p><p><a class="btn secondary" href="seminars-de.html">Mehr über die Seminare ↗</a></p></div></section>
+<section class="section" id="seminars"><div class="container">
+<div class="section-head"><div class="section-kicker">VERANSTALTUNGEN</div><h2>Fachseminare</h2></div>
+<div class="portfolio-project-grid seminar-cards"><article><span class="seminar-year">2017</span><h3>Virtualization of Control Systems</h3><p>Ich organisierte dieses Seminar zur Virtualisierung industrieller Leitsysteme mit Gastreferenten von PLT Networks GmbH und koordinierte Veranstaltungsort, Einladungen, Catering und Werbematerialien.</p></article>
+<article><span class="seminar-year">2016</span><h3>The Photovoltaic Industry / An Overview</h3><p>Ich organisierte dieses Seminar mit einem Überblick über die Photovoltaikbranche und mit Gastreferenten von Centrotherm photovoltaics AG, Viridis.iQ GmbH und RCT Solutions GmbH.</p></article></div>
+<p><a class="btn secondary" href="seminars-de.html">Mehr über die Seminare ↗</a></p>
+<div id="marketing-tour"><span class="section-kicker">AUGUST–SEPTEMBER 2017 · IRAN</span><h3>30-tägige Marketingreise im Iran</h3><p>Ich koordinierte die Reiseplanung und die Abläufe vor Ort für eine 30-tägige Marketingreise eines deutschen Unternehmens im Iran.</p></div>
+</div></section>
 
 <section class="section" id="skills"><div class="container">
 <div class="section-head"><div><div class="section-kicker">KENNTNISSE &amp; SPRACHEN</div><h2>Kernkompetenzen &amp; Tools.</h2></div></div>
@@ -129,6 +142,8 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <div><span class="section-kicker">PUBLICATION</span><strong>Untersuchung der Viskositätsreduzierung iranischen Schweröls durch Verdünnung</strong></div>
 <a href="https://doi.org/10.30492/IJCCE.2020.38039" target="_blank" rel="noopener">Fachartikel öffnen ↗</a>
 </div></section>
+
+<section id="cv" aria-labelledby="cv-title" class="section" style="padding-block:22px"><div class="container"><div style="background:#fff;border:1px solid #d6e0ec;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div class="section-kicker">ÖFFENTLICHER LEBENSLAUF</div><h2 id="cv-title" style="margin:3px 0 0">Meinen Lebenslauf herunterladen</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="assets/Ali_Soleimani_Lebenslauf.pdf" download="Ali_Soleimani_Lebenslauf.pdf" style="border-radius:8px;background:#193d71;color:white;padding:10px 14px;text-decoration:none;font-weight:650">PDF · Deutsch</a><a href="assets/Ali_Soleimani_CV.pdf" download="Ali_Soleimani_CV.pdf" style="border-radius:8px;background:#eef4fb;color:#193d71;padding:10px 14px;text-decoration:none;font-weight:650">PDF · Englisch</a></div></div></div></section>
 
 <section class="contact contact-large about-contact" id="contact"><div class="container about-contact-layout">
 <div><div class="contact-heading"><div class="section-kicker">KONTAKT</div><h2>Kontakt</h2><p>Ich lebe in Köln und suche Werkstudententätigkeiten oder Praktika rund um KI-Workflows, Einkauf, Supply Chain und Projektkoordination.</p></div>
