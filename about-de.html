@@ -38,61 +38,33 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 };
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
-<style id="about-navigation-style">
-.site-header .nav .about-main-nav{display:flex;align-items:center;gap:clamp(10px,2.4vw,25px);flex-wrap:wrap}
-.site-header .nav .about-main-nav a{white-space:nowrap;line-height:1.4;padding:5px 0}
-.site-header .nav .about-main-nav [aria-current="page"]{color:var(--green,#14644d);font-weight:750;border-bottom:2px solid currentColor}
-.about-page-links{padding:0 0 8px}
-.about-page-links .about-page-menu{background:#e8f0f7;color:#162f48;border:1px solid #c8d9e7;border-radius:14px;padding:12px 16px}
-.about-page-row,.about-page-items{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
-.about-page-label,.about-page-menu summary{font-weight:800;font-size:.81rem}
-.about-page-label{margin-right:4px}
-.about-page-items a{font-size:.84rem;padding:5px 8px;border-radius:6px;color:#234661;text-decoration:underline;text-underline-offset:3px}
-.about-page-items a:hover,.about-page-items a:focus-visible{background:#fff;color:#152f4a}
-.about-page-mobile{display:none}
-main > section[id]{scroll-margin-top:100px}
-@media(max-width:820px){
-  .site-header .nav{height:auto;min-height:0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding-block:9px}
-  .site-header .nav .about-main-nav{grid-row:2;grid-column:1/-1;gap:4px 16px}
+<style id="portfolio-full-navigation">
+.site-header .nav{height:auto;min-height:72px;padding-block:12px;gap:8px 20px}
+.site-header .nav .portfolio-full-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 14px;min-width:0}
+.site-header .nav .portfolio-full-nav a,header.nav .portfolio-full-nav>a{white-space:nowrap;line-height:1.35;padding:5px 0}
+#about,#experience,#projects,#seminars,#skills,#certifications,#publication,#cv,#contact{scroll-margin-top:94px}
+@media(max-width:1050px){
+  .site-header .nav{display:grid;grid-template-columns:1fr auto;min-height:0;padding-block:10px}
+  .site-header .nav .portfolio-full-nav{grid-row:2;grid-column:1/-1;justify-content:flex-start}
   .site-header .header-actions{grid-row:1;grid-column:2}
-  .about-page-row{display:none}
-  .about-page-mobile{display:block}
-  .about-page-menu summary{cursor:pointer;min-height:32px;line-height:32px}
-  .about-page-mobile .about-page-items{margin-top:5px}
-  main > section[id]{scroll-margin-top:128px}
+  #about,#experience,#projects,#seminars,#skills,#certifications,#publication,#cv,#contact{scroll-margin-top:150px}
 }
-</style>
-<style id="about-overview-style">
-.overview-short{padding-block:26px}
-.overview-short .container>h2{font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 11px;line-height:1.2}
-.overview-short .container>p{max-width:70ch;margin:0 0 12px}
-.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.overview-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:17px;border-radius:13px;background:var(--portfolio-ffffff,#fff);border:1px solid #d6e0ec}
-.overview-card h3,.overview-card p{margin:0}
-.overview-card h3{line-height:1.3}
-.overview-card a,.overview-actions a{font-weight:750;color:#193d71;text-decoration:underline;text-underline-offset:3px}
-.overview-card a{margin-top:auto;padding-top:5px}
-.overview-actions{display:flex;flex-wrap:wrap;gap:8px 18px}
-.overview-certificates summary{cursor:pointer;color:#193d71;font-weight:750;padding:6px 0}
-.overview-certificates .cert-grid{margin-top:12px}
-@media(max-width:620px){.overview-grid{grid-template-columns:1fr}.overview-short{padding-block:20px}}
 </style>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index-de.html">ALI SOLEIMANI</a>
-<nav class="about-main-nav" aria-label="Hauptnavigation"><a href="about-de.html" aria-current="page">Mehr über mich</a><a href="projects-de.html">Projekte</a><a href="seminars-de.html" class="seminars-link">Seminare</a><a href="#contact">Kontakt</a></nav>
+<nav class="portfolio-full-nav" aria-label="Hauptnavigation"><a href="#about">Mehr über mich</a><a href="#experience">Berufserfahrung</a><a href="#projects">Projekte</a><a href="#seminars">Seminare</a><a href="#skills">Kenntnisse</a><a href="#certifications">Zertifikate</a><a href="#publication">Publikation</a><a href="#cv">Lebenslauf</a><a href="#contact">Kontakt</a></nav>
 <div class="header-actions"><a class="nav-link" href="about.html">EN</a><span>/</span><a class="nav-link active" href="about-de.html">DE</a></div>
 </div></header>
 
 <main id="top">
-<section class="section about-intro"><div class="container about-intro-layout">
+<section id="about" class="section about-intro"><div class="container about-intro-layout">
 <div><div class="section-kicker">ÜBER MICH</div><h1>KI-Workflows gestalten, Industrieprojekte koordinieren.</h1><p>Ich bin Ali Soleimani. Ich gestalte und bewerte KI-Workflows für konkrete Aufgaben, zum Beispiel im Hochschulprojekt mit KUKUK. Meine Erfahrung im Industrieeinkauf und in EPC-Projekten bringe ich auch in meine Lehre zu Strategic Sourcing an der Hochschule Fresenius in Köln ein.</p>
 <ul class="about-focus" aria-label="Schwerpunkte"><li>KI-Workflows</li><li>Beschaffung &amp; Supply Chain</li><li>EPC-Projektkoordination</li></ul>
 <div class="about-intro-links"><a href="#experience">Beruflicher Werdegang <span aria-hidden="true">↓</span></a><a href="#contact">Kontakt <span aria-hidden="true">↓</span></a></div></div>
 <figure class="about-portrait"><img src="assets/ali-soleimani-portrait.jpeg" alt="Ali Soleimani"><figcaption><strong>Ali Soleimani</strong><span>Lehrbeauftragter · Hochschule Fresenius</span></figcaption></figure>
 </div></section>
-<nav class="about-page-links" aria-label="Auf dieser Seite"><div class="container"><div class="about-page-menu about-page-row"><span class="about-page-label">Auf dieser Seite</span><div class="about-page-items"><a href="#cv">Lebenslauf</a><a href="#experience">Berufserfahrung</a><a href="#skills">Kenntnisse</a><a href="#certifications">Zertifikate</a><a href="#publication">Publikation</a></div></div><details class="about-page-menu about-page-mobile"><summary>Auf dieser Seite</summary><div class="about-page-items"><a href="#cv">Lebenslauf</a><a href="#experience">Berufserfahrung</a><a href="#skills">Kenntnisse</a><a href="#certifications">Zertifikate</a><a href="#publication">Publikation</a></div></details></div></nav>
 <section id="cv" aria-labelledby="cv-title" class="section" style="padding-block:22px"><div class="container"><div style="background:#fff;border:1px solid #d6e0ec;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div class="section-kicker">ÖFFENTLICHER LEBENSLAUF</div><h2 id="cv-title" style="margin:3px 0 0">Meinen Lebenslauf herunterladen</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="assets/Ali_Soleimani_Lebenslauf.pdf" download="Ali_Soleimani_Lebenslauf.pdf" style="border-radius:8px;background:#193d71;color:white;padding:10px 14px;text-decoration:none;font-weight:650">PDF · Deutsch</a><a href="assets/Ali_Soleimani_CV.pdf" download="Ali_Soleimani_CV.pdf" style="border-radius:8px;background:#eef4fb;color:#193d71;padding:10px 14px;text-decoration:none;font-weight:650">PDF · Englisch</a></div></div></div></section>
 <section class="metrics"><div class="container metric-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
 <div><strong>Rund 10</strong><span>Jahre Berufserfahrung</span></div>
@@ -107,12 +79,33 @@ main > section[id]{scroll-margin-top:100px}
 <article class="career-card career-featured" id="kukuk-project"><div class="career-logos"><span class="career-logo"><img src="assets/logo/kukuk.png" alt="KUKUK Group" loading="lazy"></span><span class="career-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>HOCHSCHULPROJEKT MIT INDUSTRIEPARTNER</span><span>Sept.–Dez. 2026</span></div><h4>Gestaltung und Bewertung von KI-Workflows · Projektkoordination</h4><p>Hochschule Fresenius × KUKUK · Project Management in Practice</p><p>In einem Hochschulprojekt untersuchte unser Team, wie sich KI-Workflows nachvollziehbar und mit fachlicher Prüfung gestalten lassen.</p><ul><li>Dokumentierte den allgemeinen Ablauf in einem achtstufigen Flussdiagramm und koordinierte studentische Arbeitspakete.</li><li>Erarbeitete einen Übergabeplan für die nächste Projektgruppe. Das Hochschulprojekt umfasste keine Produktiveinführung.</li></ul></div></article>
 <div class="career-groups"><div class="career-group"><h3>Berufserfahrung</h3><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>HOCHSCHULLEHRE · AKTUELLE POSITION</span><span>Okt 2026 — heute</span></div><h4>Lehrbeauftragter – Strategic Sourcing</h4><p>Hochschule Fresenius · Köln, Deutschland · Teilzeit</p><p class="role-description">Lehrt Strategic Sourcing für Masterstudierende in E-Commerce und Logistik. Entwickelt Fallstudien, Übungen und Prüfungsaufgaben zu Lieferantenbewertung, Kosten, Risikomanagement und Nachhaltigkeit.</p></div></article><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/psl.png" alt="Petro Sanat Lidoma" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>EINKAUF · LEITUNG</span><span>Dez 2017 — Feb 2026</span></div><h4>Koordinator der Geschäftsleitung und Einkaufsmanager</h4><p>Petro Sanat Lidoma Engineering Services (PSL) · Teheran, Iran</p><p class="role-description">Koordinierte Einkauf und kaufmännische Abläufe in acht Industrie- und EPC-Projekten. Verbesserte Abläufe im Einkauf, standardisierte die Projektdokumentation und erstellte SOPs sowie Dashboards für das Management.</p></div></article><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/psl.png" alt="Petro Sanat Lidoma" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>EINKAUF</span><span>Jun 2016 — Nov 2017</span></div><h4>Spezialist für Beschaffung</h4><p>Petro Sanat Lidoma Engineering Services (PSL) · Teheran, Iran</p><p class="role-description">Bearbeitete Angebotsanfragen und Angebotsvergleiche und koordinierte Lieferanten und Bestellungen.</p></div></article><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/IUST.png" alt="Iran University of Science and Technology" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>FORSCHUNG</span><span>Jan 2016 — Mai 2016</span></div><h4>Wissenschaftlicher Mitarbeiter</h4><p>Iran University of Science and Technology (IUST) · Teheran, Iran</p></div></article><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/eied.png" alt="Energy Industries Engineering &amp; Design" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>ENGINEERING</span><span>Jun 2015 — Aug 2015</span></div><h4>Praktikant Verfahrenstechnik</h4><p>Energy Industries Engineering &amp; Design (EIED – OIEC Group) · Teheran, Iran</p></div></article></div>
 <div class="career-group"><h3>Studium</h3><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>AUSBILDUNG</span><span>Mär 2026 — heute</span></div><h4>M.A. International Management</h4><p>Hochschule Fresenius · Köln, Deutschland · Schwerpunkt Projektmanagement</p><p>Aktueller Notendurchschnitt: 1,2 · Voraussichtlicher Abschluss: Februar 2028</p><p>Seit Dezember 2026 Mitglied im <a href="https://studyplus.de/talentnetzwerk/">Ludwig Fresenius Talentnetzwerk (LFTN)</a>.</p></div></article><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/IUST.png" alt="Iran University of Science and Technology" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>AUSBILDUNG</span><span>2015 — 2018</span></div><h4>M.Sc. Chemieingenieurwesen</h4><p>Iran University of Science and Technology (IUST) · Prozesssteuerung, Simulation &amp; Modellierung</p></div></article><article class="career-card"><div class="career-logos"><span class="career-logo"><img src="assets/logo/IUST.png" alt="Iran University of Science and Technology" loading="lazy"></span></div><div class="career-copy"><div class="career-meta"><span>AUSBILDUNG</span><span>2011 — 2015</span></div><h4>B.Sc. Chemieingenieurwesen</h4><p>Iran University of Science and Technology (IUST)</p></div></article></div></div>
-<div class="portfolio-projects"><h3>Ausgewählte Industrieprojekte</h3><div class="portfolio-project-grid"><article><h4>Direktreduktionsanlage für Eisen</h4><p>800.000 Tonnen/Jahr · Internationale Beschaffung, Lieferung von Schaltschränken und Abstimmung von Inspektion und Versand.</p></article><article><h4>C2+-Rückgewinnung und Fraktionierung</h4><p>Zwei Standorte · Koordination von Beschaffung, technischen Unterlagen und Fertigstellung des Leitsystems mit einem europäischen Hersteller.</p></article><article><h4>Ausbau einer Kupferhütte</h4><p>Koordination von Beschaffung, Auftragnehmern und technischen Schnittstellen während eines zeitkritischen Anlagenstillstands.</p></article></div></div>
+<div class="portfolio-projects" id="projects"><h3>Ausgewählte Industrieprojekte</h3><div class="portfolio-project-grid"><article><h4>Direktreduktionsanlage für Eisen</h4><p>800.000 Tonnen/Jahr · Internationale Beschaffung, Lieferung von Schaltschränken und Abstimmung von Inspektion und Versand.</p></article><article><h4>C2+-Rückgewinnung und Fraktionierung</h4><p>Zwei Standorte · Koordination von Beschaffung, technischen Unterlagen und Fertigstellung des Leitsystems mit einem europäischen Hersteller.</p></article><article><h4>Ausbau einer Kupferhütte</h4><p>Koordination von Beschaffung, Auftragnehmern und technischen Schnittstellen während eines zeitkritischen Anlagenstillstands.</p></article></div>
+<p><a class="btn secondary" href="projects-de.html">Alle Projekte ansehen ↗</a></p></div>
 </div></section>
 
-<section class="section overview-short" id="skills"><div class="container"><h2>Kompetenzen und Sprachen</h2><div class="overview-grid"><article class="overview-card"><h3>Methoden und Werkzeuge</h3><p>Prozessmodellierung, Testplanung und fachliche Prüfung; Lieferantenbewertung, Projektcontrolling und Datenanalyse mit Excel sowie R/Quarto.</p><a href="#cv">Weitere Kompetenzen im Lebenslauf <span aria-hidden="true">→</span></a></article><article class="overview-card"><h3>Sprachen</h3><p>Persisch und Tati: Muttersprache · Englisch: C1 · Deutsch: A2 · Türkisch: A2 · Arabisch: A1.</p></article></div></div></section>
+<section class="section" id="seminars"><div class="container"><div class="section-head"><div class="section-kicker">VERANSTALTUNGEN</div><h2>Fachseminare</h2></div><p>Zwei von mir organisierte Fachseminare mit Gastreferenten aus Deutschland: zur Virtualisierung von Leitsystemen und zur Photovoltaikindustrie.</p><p><a class="btn secondary" href="seminars-de.html">Mehr über die Seminare ↗</a></p></div></section>
 
-<section class="section overview-short" id="certifications"><div class="container"><h2>Zertifikate und Weiterbildung</h2><p>VMware VCP-DCV 8 und Microsoft MCSA sowie Weiterbildungen in Einkauf, EPC-Verträgen, Moderation und Verhandlungsführung.</p><details class="overview-certificates"><summary>Alle Zertifikate und Weiterbildungen anzeigen</summary><div class="cert-grid certification-cards">
+<section class="section" id="skills"><div class="container">
+<div class="section-head"><div><div class="section-kicker">KENNTNISSE &amp; SPRACHEN</div><h2>Kernkompetenzen &amp; Tools.</h2></div></div>
+<div class="skill-groups skill-cards">
+<div class="skill-primary"><h3>KI-Workflows &amp; Prozessautomatisierung</h3><p>Prozessanalyse und Workflow-Design · Pilotkonzeption · Rückverfolgbarkeit von Quellenbelegen · Fachliche Freigabe</p></div>
+<div><h3>Einkauf &amp; Supply Chain</h3><p>Strategic Sourcing · Einkauf Planning · Tender &amp; RFQ Management · Supplier Qualification · International Purchasing · Bid Evaluation · Cost Optimization · Einkauf Analytics · Customs Clearance · Inspection &amp; FAT</p></div>
+<div><h3>Projekt- &amp; kaufmännische Koordination</h3><p>EPC-Projektabwicklung · Engineering-Koordination · Terminplanung &amp; Projektplanung · Fertigungskoordination · Projektdokumentation · Vertragsverhandlung · Kaufmännische Angebote · INCOTERMS · Stakeholder-Management</p></div>
+<div><h3>Technische &amp; digitale Tools</h3><p>Advanced Excel · R/Quarto · MS Project · PowerPoint · Visio · Outlook · Aspen HYSYS · MATLAB / Simulink · Industrielle Automatisierungs- &amp; Leitsysteme</p></div>
+</div>
+<div class="languages language-cards"><h3>Sprachen</h3><div class="language-grid">
+<div class="language-card"><strong>Persisch</strong><span>Muttersprache</span></div>
+<div class="language-card"><strong>Tati</strong><span>Muttersprache</span></div>
+<div class="language-card"><strong>Englisch</strong><span>C1</span></div>
+<div class="language-card"><strong>Deutsch</strong><span>A2</span></div>
+<div class="language-card"><strong>Arabisch</strong><span>A1</span></div>
+<div class="language-card"><strong>Türkisch</strong><span>A2</span></div>
+</div></div>
+</div></section>
+
+<section class="section alt" id="certifications"><div class="container">
+<div class="section-head"><div><div class="section-kicker">ZERTIFIKATE &amp; WEITERBILDUNG</div><h2>Weiterbildungen und Zertifizierungen.</h2></div></div>
+<div class="cert-grid certification-cards">
 <article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Influence Without Formal Authority</h3><p>Hochschule Fresenius · 2026</p></div></article>
 <article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Communicate Effectively in Challenging Situations</h3><p>Hochschule Fresenius · 2026</p></div></article>
 <article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Use Facilitation to Engage Your Team and Increase Productivity</h3><p>Hochschule Fresenius · 2026</p></div></article>
@@ -129,7 +122,7 @@ main > section[id]{scroll-margin-top:100px}
 <article class="cert"><div class="issuer-logo"><img src="assets/logo/Microsoft.webp" alt="Microsoft" loading="lazy"></div><div><h3>Networking with Windows Server 2022</h3><p>Tehran Institute of Technology · Juli 2025</p></div></article>
 <article class="cert"><div class="issuer-logo"><span>MERDCI</span></div><div><h3>Photovoltaic Systems Design</h3><p>IRAN MERDCI · 2018</p></div></article>
 <article class="cert"><div class="issuer-logo"><span>THERMAL</span></div><div><h3>Heat exchangers, chillers and cooling towers</h3><p>Conference · 2018–2019</p></div></article>
-</div></details></div></section>
+</div></div></section>
 
 <section class="publication-mini" id="publication"><div class="container publication-compact">
 <div><span class="section-kicker">PUBLICATION</span><strong>Untersuchung der Viskositätsreduzierung iranischen Schweröls durch Verdünnung</strong></div>
