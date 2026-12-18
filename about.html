@@ -38,7 +38,7 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 };
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
-<link rel="stylesheet" href="portfolio-header.css?v=20261218-shared">
+<link rel="stylesheet" href="portfolio-header.css?v=20261218-tabs">
 <style id="about-events-style">
 #seminars .seminar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 #seminars .seminar-year,#seminars #marketing-tour .section-kicker{display:block;color:#40586a;font-weight:750;font-size:.74rem;letter-spacing:.04em;margin-bottom:5px}
@@ -47,11 +47,22 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 #seminars #marketing-tour p{margin:0}
 @media(max-width:680px){#seminars .seminar-cards{grid-template-columns:1fr}}
 </style>
+<style id="about-career-logo-layout">
+@media (max-width: 900px) {
+  #kukuk-project { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  #kukuk-project .career-logos { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+  #kukuk-project .career-copy { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  #kukuk-project { gap: 12px; }
+  #kukuk-project .career-logo { width: 48px; height: 48px; }
+}
+</style>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="portfolio-site-header"><div class="psh-inner">
 <a class="psh-brand" href="index.html" aria-label="Ali Soleimani, home">ALI SOLEIMANI<span class="psh-dot" aria-hidden="true">.</span></a>
-<nav class="psh-links" aria-label="Main navigation"><a href="#about">More about me</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#seminars">Seminars</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#publication">Publication</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+<nav class="psh-links" aria-label="Main navigation"><a href="#about">About Me</a><a href="#experience">Career and Education</a><a href="#projects">Projects</a><a href="#seminars">Events</a><a href="#skills">Skills and Languages</a><a href="#certifications">Certifications</a><a href="#publication">Publications</a><a href="#cv">Public CV</a><a href="#contact">Contact</a></nav>
 <div class="psh-languages" aria-label="Language"><a href="about.html" lang="en" data-header-language="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="about-de.html" lang="de" data-header-language="de">DE</a></div>
 </div></header>
 <script>
