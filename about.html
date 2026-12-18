@@ -58,6 +58,15 @@ window.portfolioAnalyticsPayload = function (type, payload) {
   #kukuk-project .career-logo { width: 48px; height: 48px; }
 }
 </style>
+<style id="about-project-photo-style">
+#projects .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap}
+#projects .section-head .section-kicker{flex:0 0 100%;margin-bottom:0}
+#projects .section-head h2{flex:1 1 270px;margin:0}
+#projects .selected-industry-photo{width:clamp(145px,22vw,226px);max-width:100%;margin:0}
+#projects .selected-industry-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid #d5e5ed;border-radius:12px}
+#projects .selected-industry-photo figcaption{font-size:.77rem;line-height:1.35;color:#40586a;margin-top:5px}
+#projects .container > p:last-child{margin:17px 0 0}
+</style>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="portfolio-site-header"><div class="psh-inner">
@@ -101,7 +110,7 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 </div></section>
 
 <section class="section" id="projects"><div class="container">
-<div class="section-head"><div class="section-kicker">PROJECTS</div><h2>Selected industrial projects</h2></div>
+<div class="section-head"><div class="section-kicker">PROJECTS</div><h2>Selected industrial projects</h2><figure class="selected-industry-photo"><img src="assets/p/DRI.jpg" loading="lazy" decoding="async" alt="Direct-reduction iron plant"><figcaption>Direct-reduction iron plant</figcaption></figure></div>
 <div class="portfolio-project-grid"><article><h4>Direct-reduction iron plant</h4><p>800,000 tonnes/year · Coordinated international procurement, control-panel delivery, inspection and shipping documentation.</p></article><article><h4>C2+ recovery and fractionation</h4><p>Two sites · Coordinated procurement, document revisions and control-system completion with a European manufacturer.</p></article><article><h4>Copper smelter expansion</h4><p>Coordinated procurement, contractors and engineering interfaces during a time-critical shutdown.</p></article></div>
 <p><a class="btn secondary" href="projects.html">Explore all projects ↗</a></p>
 </div></section>
