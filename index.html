@@ -78,18 +78,26 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 };
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
-<style id="portfolio-full-navigation">
-header.nav{height:auto;min-height:80px;padding-block:12px;gap:8px 18px}
-header.nav .portfolio-full-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:3px 14px;min-width:0}
-header.nav .portfolio-full-nav>a{display:inline-block!important;white-space:nowrap;line-height:1.35;padding:5px 0;margin:0}
-@media(max-width:1050px){
-  header.nav{align-items:flex-start;flex-direction:column;min-height:0}
-  header.nav .portfolio-full-nav{justify-content:flex-start}
-}
-</style>
+<link rel="stylesheet" href="portfolio-header.css?v=20261218-shared">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap nav"><a class="brand" href="index.html">ALI SOLEIMANI<span class="brand-dot">.</span></a><nav class="portfolio-full-nav" aria-label="Main navigation"><a href="about.html#about">More about me</a><a href="about.html#experience">Experience</a><a href="about.html#projects">Projects</a><a href="about.html#seminars">Seminars</a><a href="about.html#skills">Skills</a><a href="about.html#certifications">Certifications</a><a href="about.html#publication">Publication</a><a href="about.html#cv">CV</a><a href="about.html#contact">Contact</a><div class="languages"><a href="index.html" lang="en" aria-current="page">EN</a><span>/</span><a href="index-de.html" lang="de" >DE</a></div></nav></header>
+<header class="portfolio-site-header"><div class="psh-inner">
+<a class="psh-brand" href="index.html" aria-label="Ali Soleimani, home">ALI SOLEIMANI<span class="psh-dot" aria-hidden="true">.</span></a>
+<nav class="psh-links" aria-label="Main navigation"><a href="about.html#about">More about me</a><a href="about.html#experience">Experience</a><a href="about.html#projects">Projects</a><a href="about.html#seminars">Seminars</a><a href="about.html#skills">Skills</a><a href="about.html#certifications">Certifications</a><a href="about.html#publication">Publication</a><a href="about.html#cv">CV</a><a href="about.html#contact">Contact</a></nav>
+<div class="psh-languages" aria-label="Language"><a href="index.html" lang="en" data-header-language="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="index-de.html" lang="de" data-header-language="de">DE</a></div>
+</div></header>
+<script>
+(function(){
+  var header=document.querySelector('.portfolio-site-header');
+  function measure(){document.documentElement.style.setProperty('--portfolio-header-offset',Math.ceil(header.getBoundingClientRect().height+18)+'px');}
+  measure();
+  if(window.ResizeObserver)new ResizeObserver(measure).observe(header);
+  header.addEventListener('click',function(event){
+    var link=event.target.closest('[data-header-language]');
+    if(link){try{localStorage.setItem('site-language',link.dataset.headerLanguage);}catch(e){}}
+  });
+})();
+</script>
 <main id="main">
 <section class="wrap masthead" aria-label="Career profile">
  <div class="masthead-banner">

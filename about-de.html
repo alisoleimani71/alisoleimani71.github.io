@@ -38,25 +38,26 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 };
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
-<style id="portfolio-full-navigation">
-.site-header .nav{height:auto;min-height:72px;padding-block:12px;gap:8px 20px}
-.site-header .nav .portfolio-full-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 14px;min-width:0}
-.site-header .nav .portfolio-full-nav a,header.nav .portfolio-full-nav>a{white-space:nowrap;line-height:1.35;padding:5px 0}
-#about,#experience,#projects,#seminars,#skills,#certifications,#publication,#cv,#contact{scroll-margin-top:94px}
-@media(max-width:1050px){
-  .site-header .nav{display:grid;grid-template-columns:1fr auto;min-height:0;padding-block:10px}
-  .site-header .nav .portfolio-full-nav{grid-row:2;grid-column:1/-1;justify-content:flex-start}
-  .site-header .header-actions{grid-row:1;grid-column:2}
-  #about,#experience,#projects,#seminars,#skills,#certifications,#publication,#cv,#contact{scroll-margin-top:150px}
-}
-</style>
+<link rel="stylesheet" href="portfolio-header.css?v=20261218-shared">
 </head>
 <body class="portfolio-palette portfolio-framed">
-<header class="site-header"><div class="container nav">
-<a class="brand" href="index-de.html">ALI SOLEIMANI</a>
-<nav class="portfolio-full-nav" aria-label="Hauptnavigation"><a href="#about">Mehr über mich</a><a href="#experience">Berufserfahrung</a><a href="#projects">Projekte</a><a href="#seminars">Seminare</a><a href="#skills">Kenntnisse</a><a href="#certifications">Zertifikate</a><a href="#publication">Publikation</a><a href="#cv">Lebenslauf</a><a href="#contact">Kontakt</a></nav>
-<div class="header-actions"><a class="nav-link" href="about.html">EN</a><span>/</span><a class="nav-link active" href="about-de.html">DE</a></div>
+<header class="portfolio-site-header"><div class="psh-inner">
+<a class="psh-brand" href="index-de.html" aria-label="Ali Soleimani, Startseite">ALI SOLEIMANI<span class="psh-dot" aria-hidden="true">.</span></a>
+<nav class="psh-links" aria-label="Hauptnavigation"><a href="#about">Mehr über mich</a><a href="#experience">Berufserfahrung</a><a href="#projects">Projekte</a><a href="#seminars">Seminare</a><a href="#skills">Kenntnisse</a><a href="#certifications">Zertifikate</a><a href="#publication">Publikation</a><a href="#cv">Lebenslauf</a><a href="#contact">Kontakt</a></nav>
+<div class="psh-languages" aria-label="Sprache"><a href="about.html" lang="en" data-header-language="en">EN</a><span aria-hidden="true">/</span><a href="about-de.html" lang="de" data-header-language="de" aria-current="true">DE</a></div>
 </div></header>
+<script>
+(function(){
+  var header=document.querySelector('.portfolio-site-header');
+  function measure(){document.documentElement.style.setProperty('--portfolio-header-offset',Math.ceil(header.getBoundingClientRect().height+18)+'px');}
+  measure();
+  if(window.ResizeObserver)new ResizeObserver(measure).observe(header);
+  header.addEventListener('click',function(event){
+    var link=event.target.closest('[data-header-language]');
+    if(link){try{localStorage.setItem('site-language',link.dataset.headerLanguage);}catch(e){}}
+  });
+})();
+</script>
 
 <main id="top">
 <section id="about" class="section about-intro"><div class="container about-intro-layout">
