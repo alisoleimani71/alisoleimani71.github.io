@@ -38,11 +38,35 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 };
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
+<style id="about-navigation-style">
+.site-header .nav .about-main-nav{display:flex;align-items:center;gap:clamp(10px,2.4vw,25px);flex-wrap:wrap}
+.site-header .nav .about-main-nav a{white-space:nowrap;line-height:1.4;padding:5px 0}
+.site-header .nav .about-main-nav [aria-current="page"]{color:var(--green,#14644d);font-weight:750;border-bottom:2px solid currentColor}
+.about-page-links{padding:0 0 8px}
+.about-page-links .about-page-menu{background:#e8f0f7;color:#162f48;border:1px solid #c8d9e7;border-radius:14px;padding:12px 16px}
+.about-page-row,.about-page-items{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.about-page-label,.about-page-menu summary{font-weight:800;font-size:.81rem}
+.about-page-label{margin-right:4px}
+.about-page-items a{font-size:.84rem;padding:5px 8px;border-radius:6px;color:#234661;text-decoration:underline;text-underline-offset:3px}
+.about-page-items a:hover,.about-page-items a:focus-visible{background:#fff;color:#152f4a}
+.about-page-mobile{display:none}
+main > section[id]{scroll-margin-top:100px}
+@media(max-width:820px){
+  .site-header .nav{height:auto;min-height:0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding-block:9px}
+  .site-header .nav .about-main-nav{grid-row:2;grid-column:1/-1;gap:4px 16px}
+  .site-header .header-actions{grid-row:1;grid-column:2}
+  .about-page-row{display:none}
+  .about-page-mobile{display:block}
+  .about-page-menu summary{cursor:pointer;min-height:32px;line-height:32px}
+  .about-page-mobile .about-page-items{margin-top:5px}
+  main > section[id]{scroll-margin-top:128px}
+}
+</style>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html">ALI SOLEIMANI</a>
-<nav><a href="#what-i-bring">What I Bring</a><a href="#experience">Experience</a><a href="projects.html">Projects</a><a href="seminars.html" class="seminars-link">Seminars</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#publication">Publication</a><a href="#contact">Contact</a></nav>
+<nav class="about-main-nav" aria-label="Main navigation"><a href="about.html" aria-current="page">More about me</a><a href="projects.html">Projects</a><a href="seminars.html" class="seminars-link">Seminars</a><a href="#contact">Contact</a></nav>
 <div class="header-actions"><a class="nav-link active" href="about.html">EN</a><span>/</span><a class="nav-link" href="about-de.html">DE</a></div>
 </div></header>
 
@@ -53,6 +77,7 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <div class="about-intro-links"><a href="#experience">Explore my experience <span aria-hidden="true">↓</span></a><a href="#contact">Contact <span aria-hidden="true">↓</span></a></div></div>
 <figure class="about-portrait"><img src="assets/ali-soleimani-portrait.jpeg" alt="Ali Soleimani"><figcaption><strong>Ali Soleimani</strong><span>Lecturer · Hochschule Fresenius</span></figcaption></figure>
 </div></section>
+<nav class="about-page-links" aria-label="On this page"><div class="container"><div class="about-page-menu about-page-row"><span class="about-page-label">On this page</span><div class="about-page-items"><a href="#cv">CV</a><a href="#what-i-bring">What I Bring</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#publication">Publication</a></div></div><details class="about-page-menu about-page-mobile"><summary>On this page</summary><div class="about-page-items"><a href="#cv">CV</a><a href="#what-i-bring">What I Bring</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#publication">Publication</a></div></details></div></nav>
 <section id="cv" aria-labelledby="cv-title" class="section" style="padding-block:22px"><div class="container"><div style="background:#fff;border:1px solid #d6e0ec;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div class="section-kicker">PUBLIC CV</div><h2 id="cv-title" style="margin:3px 0 0">Download my CV</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="assets/Ali_Soleimani_CV.pdf" download="Ali_Soleimani_CV.pdf" style="border-radius:8px;background:#193d71;color:white;padding:10px 14px;text-decoration:none;font-weight:650">PDF · English</a><a href="assets/Ali_Soleimani_Lebenslauf.pdf" download="Ali_Soleimani_Lebenslauf.pdf" style="border-radius:8px;background:#eef4fb;color:#193d71;padding:10px 14px;text-decoration:none;font-weight:650">PDF · German</a></div></div></div></section>
 <section class="metrics"><div class="container metric-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
 <div><strong>~10</strong><span>Years of professional experience</span></div>
