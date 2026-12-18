@@ -76,6 +76,8 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 #publication figcaption{font-size:.75rem;color:#40586a;margin-top:5px}
 @media(max-width:640px){#publication .publication-feature{grid-template-columns:minmax(0,1fr)}#publication .publication-photo{max-width:420px}}
 </style>
+<link rel="stylesheet" href="portfolio-contact.css?v=1">
+<script src="portfolio-contact.js?v=1" defer></script>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="portfolio-site-header"><div class="psh-inner">
@@ -160,7 +162,21 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <div><div class="contact-heading"><div class="section-kicker">KONTAKT</div><h2>Kontakt</h2><p>Ich lebe in Köln und suche Werkstudententätigkeiten oder Praktika rund um KI-Workflows, Einkauf, Supply Chain und Projektkoordination.</p></div>
 <div class="about-shortcuts" role="group" aria-label="Kontaktlinks"><a class="about-shortcut about-shortcut-primary" href="index-de.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg><span>Zur Startseite</span></a><a class="about-shortcut" href="https://www.linkedin.com/in/alisoleimani-de/" target="_blank" rel="noopener" data-umami-event="contact-linkedin-profile"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></svg><span>LinkedIn-Profil</span></a><a class="about-shortcut" href="mailto:alisoleimani71@gmail.com" data-umami-event="contact-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>E-Mail senden</span></a><a class="about-shortcut" href="https://www.linkedin.com/messaging/compose/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA&amp;recipient=ACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA" target="_blank" rel="noopener" data-umami-event="contact-linkedin-message"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#0A66C2"/><g transform="translate(-.6 -1.6) scale(.88)"><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></g><path d="M14.4 12.5h5.4a3.1 3.1 0 0 1 3.1 3.1v2.2a3.1 3.1 0 0 1-3.1 3.1h-1.9l-3.8 2v-2a3.1 3.1 0 0 1-2.8-3.1v-2.2a3.1 3.1 0 0 1 3.1-3.1Z" fill="#0A66C2" stroke="#fff" stroke-width="1.15"/><path d="M14.7 16h4.8m-4.8 2h3.2" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg><span>LinkedIn-Nachricht</span></a></div></div>
 <div class="signature-panel"><img src="assets/logo/ali-signature.png" alt="Unterschrift von Ali Soleimani" loading="lazy"></div>
+<div class="portfolio-form-card" id="contact-form">
+<h3>Schreiben Sie mir</h3>
+<form action="https://formspree.io/f/xoewnlwo" method="post" class="portfolio-message-form" data-success="Vielen Dank! Ihre Nachricht wurde gesendet." data-error="Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder nutzen Sie den E-Mail-Link oben." aria-describedby="contact-form-privacy">
+<div class="portfolio-form-fields">
+<label>Name<input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+<label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+</div>
+<label>Nachricht<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<input type="hidden" name="_gotcha" value="">
+<p class="portfolio-form-privacy" id="contact-form-privacy">Formspree verarbeitet Ihre Angaben, um Ihre Nachricht zuzustellen. Bitte senden Sie keine sensiblen Daten. <a href="https://formspree.io/legal/privacy-policy/">Datenschutzerklärung von Formspree</a>.</p>
+<button type="submit">Nachricht senden</button>
+<p class="portfolio-form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
 </div></section>
 </main>
-<footer><div class="container">© 2026 Ali Soleimani · Köln, Deutschland</div><small>Diese Seite nutzt Umami für Besucherstatistiken ohne Cookies. <a href="https://umami.is/privacy" rel="noreferrer">Datenschutz bei Umami</a></small></footer>
+<footer><div class="container">© 2026 Ali Soleimani · Köln, Deutschland</div><a class="portfolio-form-footer-link" href="#contact-form">Kontaktformular</a><small>Diese Seite nutzt Umami für Besucherstatistiken ohne Cookies. <a href="https://umami.is/privacy" rel="noreferrer">Datenschutz bei Umami</a></small></footer>
 </body></html>

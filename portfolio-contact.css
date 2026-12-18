@@ -1,0 +1,19 @@
+.contact.wrap:has(.portfolio-form-card){flex-wrap:wrap}
+.portfolio-form-card{box-sizing:border-box;flex:0 0 100%;grid-column:1/-1;width:100%;min-width:0;padding:clamp(16px,3vw,26px);background:#f4f9fa;color:#163448;border:1px solid #cbdfe8;border-radius:15px;scroll-margin-top:110px;text-align:left}
+.portfolio-form-card h3{margin:0 0 14px;font-size:clamp(1.15rem,2.4vw,1.45rem);color:#163448}
+.portfolio-message-form,.portfolio-form-fields{display:grid;gap:12px}
+.portfolio-form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portfolio-form-card label{display:grid;gap:5px;font-weight:650;font-size:.92rem}
+.portfolio-form-card :is(input:not([type=hidden]),textarea){box-sizing:border-box;min-width:0;width:100%;padding:10px 12px;border:1px solid #7794a3;border-radius:8px;background:#fff;color:#163448;font:inherit;font-weight:400}
+.portfolio-form-card textarea{resize:vertical;min-height:110px}
+.portfolio-form-card :is(input,textarea,button,a):focus-visible{outline:2px solid #0a66c2;outline-offset:3px}
+.portfolio-form-card button{justify-self:start;padding:10px 17px;border:none;border-radius:8px;color:#fff;background:#0b5b79;font:inherit;font-weight:700;cursor:pointer}
+.portfolio-form-card button:hover{background:#08435c}
+.portfolio-form-card button:disabled{opacity:.65;cursor:wait}
+.portfolio-form-card p{margin:0;color:#315365;font-size:.87rem;line-height:1.55}
+.portfolio-form-card a{color:#0a5680;text-decoration:underline}
+.portfolio-form-card .portfolio-form-status:empty{display:none}
+.portfolio-form-card .portfolio-form-status[data-state=error]{color:#a12725}
+.portfolio-form-card .portfolio-form-status[data-state=success]{color:#14673b}
+.portfolio-form-footer-link{display:inline-block;margin-inline:.6rem;text-decoration:underline}
+@media(max-width:600px){.portfolio-form-fields{grid-template-columns:1fr}}
