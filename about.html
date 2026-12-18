@@ -67,6 +67,15 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 #projects .selected-industry-photo figcaption{font-size:.77rem;line-height:1.35;color:#40586a;margin-top:5px}
 #projects .container > p:last-child{margin:17px 0 0}
 </style>
+<style id="about-publication-style">
+#publication .publication-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(180px,.8fr);align-items:center;gap:clamp(16px,4vw,36px)}
+#publication h2{font-size:clamp(21px,3vw,34px);line-height:1.16;margin:7px 0 9px;overflow-wrap:anywhere}
+#publication p{margin:0 0 13px}
+#publication .publication-photo{margin:0}
+#publication .publication-photo img{width:100%;height:auto;display:block;border-radius:13px;border:1px solid #cddfe9}
+#publication figcaption{font-size:.75rem;color:#40586a;margin-top:5px}
+@media(max-width:640px){#publication .publication-feature{grid-template-columns:minmax(0,1fr)}#publication .publication-photo{max-width:420px}}
+</style>
 </head>
 <body class="portfolio-palette portfolio-framed">
 <header class="portfolio-site-header"><div class="psh-inner">
@@ -141,31 +150,9 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 </div></div>
 </div></section>
 
-<section class="section alt" id="certifications"><div class="container">
-<div class="section-head"><div><div class="section-kicker">CERTIFICATIONS &amp; TRAINING</div><h2>Professional training and certifications.</h2></div></div>
-<div class="cert-grid certification-cards">
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Influence Without Formal Authority</h3><p>Hochschule Fresenius · 2026</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Communicate Effectively in Challenging Situations</h3><p>Hochschule Fresenius · 2026</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Use Facilitation to Engage Your Team and Increase Productivity</h3><p>Hochschule Fresenius · 2026</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Negotiate successfully: Create win-win solutions</h3><p>Hochschule Fresenius · 2026</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>Stepping into Leadership: Essentials for Future Leaders</h3><p>Hochschule Fresenius · 2026</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/HSF.webp" alt="Hochschule Fresenius" loading="lazy"></div><div><h3>AI Study Buddy, Research in Academic Writing</h3><p>Hochschule Fresenius · 2026</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/TCC.png" alt="Tehran Chamber of Commerce" loading="lazy"></div><div><h3>Procurement &amp; Import of Goods</h3><p>Tehran Chamber of Commerce · 2019</p></div></article>
-<article class="cert"><div class="issuer-logo"><span>MPORG</span></div><div><h3>EPC Contracts, Tax &amp; Social Security</h3><p>Iran MPORG · 2024</p></div></article>
-<article class="cert"><div class="issuer-logo"><span>PSL</span></div><div><h3>Project Control &amp; Management by MS Project Software</h3><p>PSL · 2018</p></div></article>
-<article class="cert"><div class="issuer-logo"><span>HSE</span></div><div><h3>HSE General Course for Employers</h3><p>Iran Ministry of Cooperative, Labor and Social Welfare · May 2023</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/VMware.png" alt="VMware" loading="lazy"></div><div><h3>VMware Certified Professional – Data Center Virtualization (VCP-DCV 8)</h3><p>Iran MFT · 2025</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/Microsoft.webp" alt="Microsoft" loading="lazy"></div><div><h3>Microsoft Certified Systems Administrator (MCSA)</h3><p>Iran MFT · 2025</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/Microsoft.webp" alt="Microsoft" loading="lazy"></div><div><h3>Identity with Windows Server 2022</h3><p>Tehran Institute of Technology · September 2025</p></div></article>
-<article class="cert"><div class="issuer-logo"><img src="assets/logo/Microsoft.webp" alt="Microsoft" loading="lazy"></div><div><h3>Networking with Windows Server 2022</h3><p>Tehran Institute of Technology · July 2025</p></div></article>
-<article class="cert"><div class="issuer-logo"><span>MERDCI</span></div><div><h3>Photovoltaic Systems Design</h3><p>IRAN MERDCI · 2018</p></div></article>
-<article class="cert"><div class="issuer-logo"><span>THERMAL</span></div><div><h3>Heat exchangers, chillers and cooling towers</h3><p>Conference · 2018–2019</p></div></article>
-</div></div></section>
+<section class="section alt" id="certifications"><div class="container"><div class="section-kicker">CERTIFICATIONS &amp; TRAINING</div><h2 style="margin:5px 0 8px">Certifications and training</h2><p style="margin:0 0 14px">Leadership and communication workshops, IT certifications, and training in procurement, project management and industrial engineering.</p><a class="btn secondary" href="certifications.html">Explore all certifications and training ↗</a></div></section>
 
-<section class="publication-mini" id="publication"><div class="container publication-compact">
-<div><span class="section-kicker">PUBLICATION</span><strong>An investigation on the viscosity reduction of Iranian heavy crude oil through dilution method</strong></div>
-<a href="https://doi.org/10.30492/IJCCE.2020.38039" target="_blank" rel="noopener">Read the paper ↗</a>
-</div></section>
+<section class="section alt" id="publication"><div class="container publication-feature"><div><div class="section-kicker">PUBLICATIONS</div><h2>An investigation on the viscosity reduction of Iranian heavy crude oil through dilution method</h2><p>Journal article in the Iranian Journal of Chemistry and Chemical Engineering (2021).</p><a class="btn secondary" href="https://doi.org/10.30492/IJCCE.2020.38039" target="_blank" rel="noopener">Read the paper ↗</a></div><figure class="publication-photo"><img loading="lazy" decoding="async" width="768" height="432" src="assets/p/university/crude-oil.webp" alt="Crude oil samples in a glass bottle and a beaker"><figcaption>Illustrative crude oil samples · <a href="https://commons.wikimedia.org/wiki/File:Petroleum_sample.jpg">Nefronus</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></figcaption></figure></div></section>
 
 <section id="cv" aria-labelledby="cv-title" class="section" style="padding-block:22px"><div class="container"><div style="background:#fff;border:1px solid #d6e0ec;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div class="section-kicker">PUBLIC CV</div><h2 id="cv-title" style="margin:3px 0 0">Download my CV</h2></div><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="assets/Ali_Soleimani_CV.pdf" download="Ali_Soleimani_CV.pdf" style="border-radius:8px;background:#193d71;color:white;padding:10px 14px;text-decoration:none;font-weight:650">PDF · English</a><a href="assets/Ali_Soleimani_Lebenslauf.pdf" download="Ali_Soleimani_Lebenslauf.pdf" style="border-radius:8px;background:#eef4fb;color:#193d71;padding:10px 14px;text-decoration:none;font-weight:650">PDF · German</a></div></div></div></section>
 
