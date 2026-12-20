@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Ali Soleimani</title>
+<meta name="description" content="Get in touch with Ali Soleimani in Cologne.">
+<link rel="canonical" href="https://alisoleimani.de/contact.html">
+<link rel="alternate" hreflang="en" href="https://alisoleimani.de/contact.html">
+<link rel="alternate" hreflang="de" href="https://alisoleimani.de/contact-de.html">
+<link rel="stylesheet" href="home.css?v=20261218-seminars">
+<link rel="stylesheet" href="portfolio-header.css?v=20261218-tabs">
+<link rel="stylesheet" href="portfolio-contact.css?v=1">
+<script src="portfolio-contact.js?v=1" defer></script>
+<script>
+window.portfolioAnalyticsPayload = function (type, payload) {
+  if (navigator.globalPrivacyControl === true) return false;
+  function clean(value, keepCampaign) {
+    if (!value) return value;
+    try {
+      const url = new URL(value, location.origin);
+      if (!/^https?:$/.test(url.protocol)) return '';
+      const utm = new URLSearchParams();
+      if (keepCampaign) for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+        const tag = url.searchParams.get(key);
+        if (tag && /^[A-Za-z0-9._-]{1,60}$/.test(tag)) utm.set(key, tag);
+      }
+      if (!keepCampaign) return url.origin;
+      return url.pathname + (utm.size ? '?' + utm : '');
+    } catch { return ''; }
+  }
+  return {...payload, url: clean(payload.url, true), referrer: clean(payload.referrer, false)};
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
+<style>
+.contact-page { padding-top:clamp(20px,4vw,48px) }
+.contact-page .contact-heading-title { margin:0 0 .4rem; font-size:clamp(1.9rem,4vw,2.7rem); line-height:1.15; letter-spacing:-.03em }
+.contact-page .contact-intro { margin:0 0 1rem; line-height:1.5 }
+.contact-page .contact.wrap { row-gap:clamp(18px,3vw,30px) }
+.contact-page .portfolio-form-card h2 { margin:0 0 14px; font-size:clamp(1.15rem,2.4vw,1.45rem); color:#163448 }
+.contact-page .masthead-shortcut:focus-visible { outline:2px solid #0a66c2; outline-offset:3px }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="portfolio-site-header"><div class="psh-inner">
+<a class="psh-brand" href="index.html" aria-label="Ali Soleimani, home">ALI SOLEIMANI<span class="psh-dot" aria-hidden="true">.</span></a>
+<nav class="psh-links" aria-label="Main navigation"><a href="about.html#about">About Me</a><a href="about.html#experience">Career / Education</a><a href="about.html#projects">Projects</a><a href="about.html#seminars">Events</a><a href="about.html#skills">Skills / Languages</a><a href="about.html#certifications">Certifications</a><a href="about.html#publication">Publications</a><a href="downloads.html">Downloads</a><a href="contact.html" aria-current="page">Contact</a></nav>
+<div class="psh-languages" aria-label="Language"><a href="contact.html" lang="en" data-header-language="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="contact-de.html" lang="de" data-header-language="de">DE</a></div>
+</div></header>
+<main id="main" class="contact-page">
+<section class="wrap contact" aria-labelledby="contact-title">
+<div class="contact-details"><h1 id="contact-title" class="contact-heading-title">Contact</h1>
+<p class="contact-intro">Use the form to send me a message, or get in touch through one of the links.</p>
+<a class="email" href="mailto:alisoleimani71@gmail.com" data-umami-event="contact-email">alisoleimani71@gmail.com <span>↗</span></a>
+<div class="masthead-actions contact-actions" role="group" aria-label="Contact links"><a class="masthead-shortcut masthead-shortcut-primary" href="https://alisoleimani.de/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg><span>Back to home</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/in/alisoleimani-de/" target="_blank" rel="noopener" data-umami-event="contact-linkedin-profile"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></svg><span>LinkedIn profile</span></a><a class="masthead-shortcut" href="mailto:alisoleimani71@gmail.com" data-umami-event="contact-email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Email me</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/messaging/compose/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA&amp;recipient=ACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA" target="_blank" rel="noopener" data-umami-event="contact-linkedin-message"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#0A66C2"/><g transform="translate(-.6 -1.6) scale(.88)"><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></g><path d="M14.4 12.5h5.4a3.1 3.1 0 0 1 3.1 3.1v2.2a3.1 3.1 0 0 1-3.1 3.1h-1.9l-3.8 2v-2a3.1 3.1 0 0 1-2.8-3.1v-2.2a3.1 3.1 0 0 1 3.1-3.1Z" fill="#0A66C2" stroke="#fff" stroke-width="1.15"/><path d="M14.7 16h4.8m-4.8 2h3.2" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg><span>LinkedIn message</span></a></div>
+</div>
+<div class="signature"><img src="assets/logo/ali-signature.png" alt="Ali Soleimani signature" loading="lazy"></div>
+<div class="portfolio-form-card" id="contact-form">
+<h2>Send me a message</h2>
+<form action="https://formspree.io/f/xoewnlwo" method="post" class="portfolio-message-form" data-success="Thanks! Your message has been sent." data-error="Your message could not be sent. Please try again or use the email link above." aria-describedby="contact-form-privacy">
+<div class="portfolio-form-fields">
+<label>Name<input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+<label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+</div>
+<label>Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<input type="hidden" name="_gotcha" value="">
+<p class="portfolio-form-privacy" id="contact-form-privacy">Formspree processes your details to deliver your message. Please don’t include sensitive information. <a href="https://formspree.io/legal/privacy-policy/">Formspree privacy policy</a>.</p>
+<button type="submit">Send message</button>
+<p class="portfolio-form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Ali Soleimani</span><span>Cologne · Germany</span><a href="#main">Back to top ↑</a><small>This page uses Umami for cookieless visit statistics. <a href="https://umami.is/privacy" rel="noreferrer">Umami privacy policy</a></small></footer>
+<script>
+document.querySelectorAll('[data-header-language]').forEach((link) => {
+  link.addEventListener('click', () => {
+    try { localStorage.setItem('site-language', link.dataset.headerLanguage); } catch {}
+  });
+});
+</script>
+</body></html>
