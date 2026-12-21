@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="en" href="https://alisoleimani.de/contact.html">
 <link rel="alternate" hreflang="de" href="https://alisoleimani.de/contact-de.html">
 <link rel="stylesheet" href="home.css?v=20261218-seminars">
-<link rel="stylesheet" href="portfolio-header.css?v=20261218-tabs">
+<link rel="stylesheet" href="portfolio-header.css?v=20261221-nav"><script defer src="portfolio-nav.js?v=20261221"></script>
 <link rel="stylesheet" href="portfolio-contact.css?v=1">
 <script src="portfolio-contact.js?v=1" defer></script>
 <script>
@@ -44,8 +44,15 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <body>
 <header class="portfolio-site-header"><div class="psh-inner">
 <a class="psh-brand" href="index.html" aria-label="Ali Soleimani, home">ALI SOLEIMANI<span class="psh-dot" aria-hidden="true">.</span></a>
-<nav class="psh-links" aria-label="Main navigation"><a href="about.html#about">About Me</a><a href="about.html#experience">Career / Education</a><a href="about.html#projects">Projects</a><a href="about.html#seminars">Events</a><a href="about.html#skills">Skills / Languages</a><a href="about.html#certifications">Certifications</a><a href="about.html#publication">Publications</a><a href="downloads.html">Downloads</a><a href="contact.html" aria-current="page">Contact</a></nav>
-<div class="psh-languages" aria-label="Language"><a href="contact.html" lang="en" data-header-language="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="contact-de.html" lang="de" data-header-language="de">DE</a></div>
+<nav class="psh-links" aria-label="Main navigation">
+<div class="psh-group"><div class="psh-group-head"><a href="about.html#about">About Me</a><button class="psh-toggle" type="button" aria-controls="psh-about" aria-expanded="false" aria-label="More About Me links"><span class="psh-chevron" aria-hidden="true"></span></button></div>
+<div class="psh-menu" id="psh-about"><a href="about.html#experience">Career / Education</a><a href="about.html#involvement">Community</a><a href="about.html#skills">Skills / Languages</a><a href="about.html#certifications">Certifications</a><a href="about.html#publication">Publications</a></div></div>
+<div class="psh-group"><div class="psh-group-head"><button class="psh-toggle psh-toggle-labeled" type="button" aria-controls="psh-projects" aria-expanded="false"><span>Projects &amp; Events</span><span class="psh-chevron" aria-hidden="true"></span></button></div><div class="psh-menu" id="psh-projects"><a href="projects.html">Projects</a><a href="events.html">Events</a></div></div>
+<a href="ai-workflow.html">AI Workflow</a>
+<a class="psh-protat" href="https://protat.alisoleimani.de/">ProTat<span aria-hidden="true"> ↗</span></a>
+<a href="downloads.html">Downloads</a><a href="contact.html" aria-current="page">Contact</a>
+</nav>
+<div class="psh-languages" aria-label="Language"><a href="contact.html" hreflang="en" lang="en" data-header-language="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="contact-de.html" hreflang="de" lang="de" data-header-language="de">DE</a></div>
 </div></header>
 <main id="main" class="contact-page">
 <section class="wrap contact" aria-labelledby="contact-title">

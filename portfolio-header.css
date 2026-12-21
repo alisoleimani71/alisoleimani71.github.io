@@ -25,3 +25,29 @@
 #involvement .community-logo{display:flex;align-items:center;justify-content:center;width:108px;height:58px;margin:0 0 12px;padding:6px;border:1px solid #dce6ec;border-radius:9px;background:#fff;box-sizing:border-box}
 #involvement .community-logo img{display:block;width:100%;height:100%;object-fit:contain}
 #involvement .portfolio-project-grid article h4{overflow-wrap:anywhere}
+
+/* Shared navigation for the English and German portfolio. */
+.portfolio-site-header .psh-links{position:relative;gap:4px 14px}
+.portfolio-site-header .psh-links > a,.portfolio-site-header .psh-group-head > a{display:inline-flex;align-items:center;min-height:36px}
+.portfolio-site-header .psh-group{position:relative}
+.portfolio-site-header .psh-group-head{display:flex;align-items:center}
+.portfolio-site-header .psh-toggle{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;min-width:30px;margin:0;padding:4px 6px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+.portfolio-site-header .psh-toggle-labeled{padding-inline:3px}
+.portfolio-site-header .psh-toggle:hover,.portfolio-site-header .psh-toggle:focus-visible,.portfolio-site-header a[aria-current="page"]{color:#08707a}
+.portfolio-site-header .psh-toggle:focus-visible{outline:2px solid #08707a;outline-offset:2px}
+.portfolio-site-header .psh-chevron{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.portfolio-site-header .psh-menu{display:none;position:absolute;z-index:2;inset-block-start:100%;inset-inline-start:0;min-width:190px;width:max-content;max-width:calc(100vw - 32px);max-height:55vh;overflow:auto;padding:6px;background:#fff;border:1px solid #cedce5;border-radius:10px;box-shadow:0 10px 24px #10284826}
+.portfolio-site-header .psh-menu a{display:flex;align-items:center;min-height:42px;padding:8px 11px;white-space:normal;border-radius:6px}
+.portfolio-site-header .psh-menu a:hover,.portfolio-site-header .psh-menu a:focus-visible{background:#eaf4f5;outline-offset:-2px}
+.portfolio-site-header .psh-toggle[aria-expanded="true"] .psh-chevron{transform:translateY(2px) rotate(225deg)}
+.portfolio-site-header .psh-group.is-open .psh-menu,.portfolio-site-header:not(.psh-enhanced) .psh-group:focus-within .psh-menu{display:block}
+@media(hover:hover){.portfolio-site-header:not(.psh-enhanced) .psh-group:hover .psh-menu{display:block}}
+.portfolio-site-header .psh-links > a.psh-protat{padding:5px 10px;min-height:31px;border-radius:7px;background:#673e83;color:#fff;gap:3px}
+.portfolio-site-header .psh-links > a.psh-protat:hover,.portfolio-site-header .psh-links > a.psh-protat:focus-visible{background:#513066;color:#fff}
+.masthead-summary:has(> .masthead-actions:only-child){justify-content:flex-start}
+@media(max-width:600px){
+  .portfolio-site-header .psh-links{column-gap:12px}
+  .portfolio-site-header .psh-group{position:static}
+  .portfolio-site-header .psh-menu{inset-inline-start:0}
+  .portfolio-site-header .psh-toggle,.portfolio-site-header .psh-links > a,.portfolio-site-header .psh-group-head > a{min-height:40px}
+}

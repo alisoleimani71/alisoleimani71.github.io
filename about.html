@@ -41,7 +41,7 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 };
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
-<link rel="stylesheet" href="portfolio-header.css?v=20261220-community">
+<link rel="stylesheet" href="portfolio-header.css?v=20261221-nav"><script defer src="portfolio-nav.js?v=20261221"></script>
 <style id="about-events-style">
 #seminars .seminar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 #seminars .seminar-year,#seminars #marketing-tour .section-kicker{display:block;color:#40586a;font-weight:750;font-size:.74rem;letter-spacing:.04em;margin-bottom:5px}
@@ -84,21 +84,16 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <body class="portfolio-palette portfolio-framed">
 <header class="portfolio-site-header"><div class="psh-inner">
 <a class="psh-brand" href="index.html" aria-label="Ali Soleimani, home">ALI SOLEIMANI<span class="psh-dot" aria-hidden="true">.</span></a>
-<nav class="psh-links" aria-label="Main navigation"><a href="#about">About Me</a><a href="#experience">Career / Education</a><a href="#involvement">Community</a><a href="#projects">Projects</a><a href="#seminars">Events</a><a href="#skills">Skills / Languages</a><a href="#certifications">Certifications</a><a href="#publication">Publications</a><a href="downloads.html">Downloads</a><a href="contact.html">Contact</a></nav>
-<div class="psh-languages" aria-label="Language"><a href="about.html" lang="en" data-header-language="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="about-de.html" lang="de" data-header-language="de">DE</a></div>
+<nav class="psh-links" aria-label="Main navigation">
+<div class="psh-group"><div class="psh-group-head"><a href="about.html#about" aria-current="page">About Me</a><button class="psh-toggle" type="button" aria-controls="psh-about" aria-expanded="false" aria-label="More About Me links"><span class="psh-chevron" aria-hidden="true"></span></button></div>
+<div class="psh-menu" id="psh-about"><a href="about.html#experience">Career / Education</a><a href="about.html#involvement">Community</a><a href="about.html#skills">Skills / Languages</a><a href="about.html#certifications">Certifications</a><a href="about.html#publication">Publications</a></div></div>
+<div class="psh-group"><div class="psh-group-head"><button class="psh-toggle psh-toggle-labeled" type="button" aria-controls="psh-projects" aria-expanded="false"><span>Projects &amp; Events</span><span class="psh-chevron" aria-hidden="true"></span></button></div><div class="psh-menu" id="psh-projects"><a href="projects.html">Projects</a><a href="events.html">Events</a></div></div>
+<a href="ai-workflow.html">AI Workflow</a>
+<a class="psh-protat" href="https://protat.alisoleimani.de/">ProTat<span aria-hidden="true"> ↗</span></a>
+<a href="downloads.html">Downloads</a><a href="contact.html">Contact</a>
+</nav>
+<div class="psh-languages" aria-label="Language"><a href="about.html" hreflang="en" lang="en" data-header-language="en" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="about-de.html" hreflang="de" lang="de" data-header-language="de">DE</a></div>
 </div></header>
-<script>
-(function(){
-  var header=document.querySelector('.portfolio-site-header');
-  function measure(){document.documentElement.style.setProperty('--portfolio-header-offset',Math.ceil(header.getBoundingClientRect().height+18)+'px');}
-  measure();
-  if(window.ResizeObserver)new ResizeObserver(measure).observe(header);
-  header.addEventListener('click',function(event){
-    var link=event.target.closest('[data-header-language]');
-    if(link){try{localStorage.setItem('site-language',link.dataset.headerLanguage);}catch(e){}}
-  });
-})();
-</script>
 
 <main id="top">
 <section id="about" class="section about-intro"><div class="container about-intro-layout">
