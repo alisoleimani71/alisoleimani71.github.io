@@ -1,0 +1,20 @@
+/* Portfolio footer palette: ProTat green and gold. */
+@media screen {
+  [data-portfolio-footer] {
+    background: #103e2d;
+    color: #f3f8f2;
+    border-block-start: 2px solid #d5ab45;
+  }
+  [data-portfolio-footer] :is(p, small, span, li, strong, h2, h3) { color: inherit; }
+  [data-portfolio-footer] a,
+  [data-portfolio-footer] a:visited {
+    color: #ffe08a;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  [data-portfolio-footer] a:hover { color: #fff0b3; }
+  [data-portfolio-footer] a:focus-visible {
+    outline: 2px solid #ffe08a;
+    outline-offset: 3px;
+  }
+}
