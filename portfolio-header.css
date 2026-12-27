@@ -51,3 +51,8 @@
   .portfolio-site-header .psh-menu{inset-inline-start:0}
   .portfolio-site-header .psh-toggle,.portfolio-site-header .psh-links > a,.portfolio-site-header .psh-group-head > a{min-height:40px}
 }
+
+/* Direct access to the private German-learning project alongside SoTAT. */
+.portfolio-site-header .psh-links > a.psh-deutat{padding:5px 10px;min-height:31px;border:1px solid #90cbd0;border-radius:7px;background:#075a63;color:#fff;gap:3px}
+.portfolio-site-header .psh-links > a.psh-deutat:hover,.portfolio-site-header .psh-links > a.psh-deutat:focus-visible{background:#0b2136;color:#fff;border-color:#0b2136}
+@media(max-width:600px){.portfolio-site-header .psh-links > a.psh-deutat{min-height:40px}}

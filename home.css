@@ -142,3 +142,12 @@ body{background:radial-gradient(ellipse at 86% 20%,#ddf0ef 0,transparent 48%),va
 .learning-project-entry:hover{background:#0b2136;color:white;border-color:#0b2136}
 .learning-project-links small{color:var(--muted);font-size:11px}
 @media(max-width:680px){.learning-project{flex-direction:column;align-items:stretch;gap:14px;margin-top:12px;margin-bottom:12px}.learning-project-links{align-items:flex-start}.learning-project-entry{align-self:stretch}.learning-project p{font-size:12px}}
+
+/* Secondary interactive tools, distinct from the main AI case study. */
+.project-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 auto 24px}
+.project-tool{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:56px;padding:10px 16px;border:1px solid #d5e5ec;background:#fff;border-radius:12px;color:#103349;}
+.project-tool:hover{background:#e8f4f4;border-color:#94c2c9;color:#0b4b55}
+.project-tool-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.project-tool-copy strong{font-size:14px;color:#084f59}.project-tool-copy small{font-size:11px;line-height:1.35;color:var(--muted)}
+.project-tool-arrow{flex:none;color:var(--green);font-size:18px}
+@media(max-width:680px){.project-tools{grid-template-columns:1fr;gap:7px;margin:0 auto 18px}.project-tool{padding:9px 12px;min-height:48px}}
