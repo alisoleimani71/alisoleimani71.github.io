@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <!-- Google tag (gtag.js) -->
+  <script>
+  try {
+    if (localStorage.getItem('umami.disabled') || localStorage.getItem('ga_disabled') === 'true') {
+      window['ga-disable-G-RM63YN70HJ'] = true;
+    }
+  } catch (_) {}
+</script>
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RM63YN70HJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

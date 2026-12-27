@@ -12,7 +12,8 @@
   }
 
   // Don't track this browser
-  if (localStorage.getItem('ga_disabled') === 'true') {
+  if (localStorage.getItem('ga_disabled') === 'true' || localStorage.getItem('umami.disabled')) {
+    window['ga-disable-' + GA_ID] = true;
     return;
   }
 

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="تنظیم محلی شمارش بازدید در این مرورگر">
+  <title>تنظیم آمار بازدید | Ali Soleimani</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#f4f6fa;--card:#fff;--fg:#152b3c;--muted:#4b6173;--line:#cbd6de;--accent:#0f7569}
+    @media(prefers-color-scheme:dark){:root{--bg:#12212d;--card:#1b2e3e;--fg:#e8f0f3;--muted:#b8cbd6;--line:#536779;--accent:#32a894}}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.25rem;background:var(--bg);color:var(--fg);font:1rem/1.9 system-ui,"Segoe UI",Tahoma,sans-serif}
+    main{max-width:37rem;width:100%;padding:clamp(1.25rem,5vw,2.4rem);background:var(--card);border:1px solid var(--line);border-radius:1.2rem;box-shadow:0 12px 32px #0000000f}
+    h1{font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.6;margin:0 0 .5rem}
+    p{margin:.65rem 0;color:var(--muted)}
+    #status{font-weight:700;line-height:1.7;border:1px solid var(--line);border-radius:.7rem;padding:.85rem 1rem;margin:1.1rem 0;color:var(--muted)}
+    #status[data-state=off]{border-color:var(--accent);color:var(--accent)}
+    .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.1rem 0}
+    button{font:inherit;font-weight:650;cursor:pointer;min-height:44px;padding:.6rem 1.05rem;border-radius:.65rem;background:var(--accent);color:var(--card);border:2px solid var(--accent)}
+    button.secondary{background:transparent;color:var(--fg);border-color:var(--line)}
+    button:disabled{opacity:.5;cursor:default}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    a{color:var(--accent);font-weight:700}
+    .fine{font-size:.875rem}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>تنظیم آمار بازدید این مرورگر</h1>
+    <p>با غیرفعال کردن آمار، بازدیدهای این مرورگر در وب‌سایت اصلی در Umami و Google Analytics محاسبه نمی‌شوند.</p>
+    <div id="status" role="status" aria-live="polite">در حال بررسی تنظیم مرورگر…</div>
+    <div class="actions">
+      <button id="disable" type="button" disabled>غیرفعال کردن ثبت بازدید</button>
+      <button id="enable" class="secondary" type="button" disabled>فعال کردن مجدد</button>
+    </div>
+    <p class="fine">این تنظیم فقط برای همین دامنه و پروفایل مرورگر است. برای مرورگرها یا دستگاه‌های دیگر، باید تنظیم جداگانه انجام شود. با پاک کردن داده‌های سایت نیز ممکن است لازم باشد دوباره آن را تنظیم کنید. بازدیدهای قبلی حذف نمی‌شوند.</p>
+    <a href="/">بازگشت به سایت اصلی</a>
+    <noscript><p>برای تغییر و ذخیره این تنظیم، JavaScript مرورگر را فعال کنید.</p></noscript>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      const U = "umami.disabled";
+      const G = "ga_disabled";
+      const status = document.getElementById("status");
+      const disable = document.getElementById("disable");
+      const enable = document.getElementById("enable");
+      function render() {
+        try {
+          const u = !!localStorage.getItem(U);
+          const g = localStorage.getItem(G) === "true";
+          status.dataset.state = u && g ? "off" : "on";
+          status.textContent = u && g ? "✓ ثبت بازدید در این مرورگر غیرفعال است." :
+            u || g ? "بخشی از ثبت آمار غیرفعال است. برای غیرفعال کردن هر دو ابزار، دکمه اول را بزنید." :
+            "ثبت بازدید در این مرورگر فعال است.";
+          disable.disabled = u && g;
+          enable.disabled = !u && !g;
+          return true;
+        } catch (_) {
+          status.dataset.state = "error";
+          status.textContent = "مرورگر اجازه ذخیره تنظیم را نمی‌دهد. غیرفعال شدن ثبت بازدید تأیید نشد.";
+          disable.disabled = enable.disabled = true;
+          return false;
+        }
+      }
+      function change(off) {
+        try {
+          if (off) {
+            localStorage.setItem(U, "1");
+            localStorage.setItem(G, "true");
+          } else {
+            localStorage.removeItem(U);
+            localStorage.removeItem(G);
+          }
+          render();
+        } catch (_) {
+          status.dataset.state = "error";
+          status.textContent = "ذخیره تنظیم انجام نشد. غیرفعال شدن ثبت بازدید تأیید نشد.";
+        }
+      }
+      disable.addEventListener("click", function () { change(true); });
+      enable.addEventListener("click", function () { change(false); });
+      window.addEventListener("storage", function () { render(); });
+      if (new URLSearchParams(location.search).get("disable") === "1") {
+        change(true);
+        history.replaceState(null, "", location.pathname + location.hash);
+      } else {
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
