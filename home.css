@@ -127,3 +127,18 @@ body{background:radial-gradient(ellipse at 86% 20%,#ddf0ef 0,transparent 48%),va
 
 /* Keep the Seminars tab within reach on narrow screens. */
 @media(max-width:680px){.nav nav>a.seminars-link{display:inline!important;white-space:nowrap;margin-right:10px}}
+
+/* One accessible row for all four profile and contact buttons. */
+.masthead-summary{width:100%;min-width:0}
+.masthead-summary .masthead-actions,.contact.wrap .contact-actions{display:flex;flex-wrap:nowrap;align-items:center;width:100%;max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:4px 3px 7px;gap:8px}
+.masthead-actions .masthead-shortcut{flex:0 0 auto;white-space:nowrap;min-height:44px;font-size:12px;padding:8px 12px}
+.contact.wrap .contact-details{flex:1 1 0;max-width:none;min-width:0}
+@media(max-width:680px){.contact.wrap .contact-details{flex:auto;width:100%}}
+/* DeuTAT public project introduction; the application remains sign-in protected. */
+.learning-project{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:18px;margin-bottom:16px;background:#fff;border:1px solid #d3e2ea;border-radius:16px;padding:clamp(16px,2.4vw,25px);border-left:4px solid #08707a}
+.learning-project-copy{min-width:0}.learning-project .eyebrow{color:var(--green)}.learning-project h2{margin:8px 0;font-size:clamp(21px,2.3vw,30px);font-weight:750}.learning-project p{font-size:13px;line-height:1.55;color:var(--muted);max-width:650px;margin:0}
+.learning-project-links{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.learning-project-entry{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:9px 16px;border:1px solid #08707a;border-radius:9px;background:#075a63;color:white;font-size:14px;font-weight:750;white-space:nowrap}
+.learning-project-entry:hover{background:#0b2136;color:white;border-color:#0b2136}
+.learning-project-links small{color:var(--muted);font-size:11px}
+@media(max-width:680px){.learning-project{flex-direction:column;align-items:stretch;gap:14px;margin-top:12px;margin-bottom:12px}.learning-project-links{align-items:flex-start}.learning-project-entry{align-self:stretch}.learning-project p{font-size:12px}}
