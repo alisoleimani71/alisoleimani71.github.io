@@ -1,69 +1,22 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <script>
-  try {
-    if (localStorage.getItem('umami.disabled') || localStorage.getItem('ga_disabled') === 'true') {
-      window['ga-disable-G-RM63YN70HJ'] = true;
-    }
-  } catch (_) {}
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RM63YN70HJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RM63YN70HJ');
-</script>
+  <script defer src="analytics.js?v=20261229-privacy"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ali Soleimani gestaltet und bewertet KI-Workflows in Köln und verbindet Erfahrung im Industrieeinkauf und in EPC-Projekten mit seiner Lehre.">
 <title>Ali Soleimani | KI-Workflows gestalten und bewerten in Köln</title>
 <link rel="canonical" href="https://alisoleimani.de/index-de.html">
 <link rel="alternate" hreflang="en" href="https://alisoleimani.de/">
 <link rel="alternate" hreflang="de" href="https://alisoleimani.de/index-de.html">
-<link rel="stylesheet" href="home.css?v=20261229-deutat-logo">
+<link rel="stylesheet" href="home.css?v=20261229-career">
 
 <script>
 (function () {
-  const saved = localStorage.getItem('site-language');
-  const path = window.location.pathname.toLowerCase();
-  const isGermanPage = path.endsWith('/index-de.html') || path.endsWith('index-de.html');
-
-  // Respect a visitor's explicit language choice.
-  if (saved === 'en' && isGermanPage) {
-    window.location.replace('index.html');
-    return;
-  }
-  if (saved === 'de' && !isGermanPage) {
-    window.location.replace('index-de.html');
-    return;
-  }
-
-  // On first visit, prefer German for visitors whose browser is German
-  // or whose device timezone is Europe/Berlin (the normal Germany signal).
-  const browserIsGerman = /^de(-|_)/i.test(navigator.language || '');
-  let berlinTimezone = false;
-  try {
-    berlinTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Berlin';
-  } catch (e) {}
-
-  if (!saved && !isGermanPage && (browserIsGerman || berlinTimezone)) {
-    window.location.replace('index-de.html');
-  }
-
-  // Language switch links explicitly set the user's preference.
-  document.addEventListener('click', function (event) {
-    const link = event.target.closest('a');
-    if (!link) return;
-    const href = (link.getAttribute('href') || '').toLowerCase();
-    if (href === 'index-de.html' || href.endsWith('/index-de.html')) {
-      localStorage.setItem('site-language', 'de');
-    } else if (href === 'index.html' || href.endsWith('/index.html')) {
-      localStorage.setItem('site-language', 'en');
-    }
-  });
+  // Explicit /index.html and /index-de.html remain stable shareable URLs.
+  if (location.pathname !== '/') return;
+  let saved; try { saved = localStorage.getItem('site-language'); } catch (_) {}
+  const german = /^de(?:[-_]|$)/i.test(navigator.language || '');
+  if (saved === 'de' || (!saved && german)) location.replace('index-de.html' + location.search + location.hash);
 })();
 </script>
 
@@ -88,9 +41,10 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 };
 </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ada56f80-b059-4c69-a7db-05f7bbbdcbc0" data-domains="alisoleimani.de,www.alisoleimani.de" data-do-not-track="true" data-exclude-hash="true" data-before-send="portfolioAnalyticsPayload" referrerpolicy="no-referrer"></script>
-<link rel="stylesheet" href="portfolio-header.css?v=20261227-platform-tabs"><script defer src="portfolio-nav.js?v=20261221"></script>
+<link rel="stylesheet" href="portfolio-header.css?v=20261229-career"><script defer src="portfolio-nav.js?v=20261229-career"></script>
 <link rel="stylesheet" href="portfolio-contact.css?v=1">
 <link rel="stylesheet" href="/portfolio-footer.css?v=20261221-green-gold">
+<meta property="og:type" content="website"><meta property="og:title" content="Ali Soleimani | KI-Workflows gestalten und bewerten in Köln"><meta property="og:description" content="Ali Soleimani gestaltet und bewertet KI-Workflows in Köln und verbindet Erfahrung im Industrieeinkauf und in EPC-Projekten mit seiner Lehre."><meta property="og:url" content="https://alisoleimani.de/index-de.html"><meta property="og:image" content="https://alisoleimani.de/assets/portfolio-share-de.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image">
 </head><body>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="portfolio-site-header"><div class="psh-inner">
@@ -109,21 +63,21 @@ window.portfolioAnalyticsPayload = function (type, payload) {
 <main id="main">
 <section class="wrap masthead" aria-label="Berufliches Profil">
  <div class="masthead-banner">
-  <div class="masthead-art"><img class="masthead-cover" src="assets/ali-soleimani-cologne-banner.webp" width="2172" height="724" alt="" fetchpriority="high"></div>
-  <div class="masthead-slogan"><small>Hochschule Fresenius · Industrie · KI</small><strong lang="en">Learning never stops.</strong></div>
+  <div class="masthead-art"><img class="masthead-cover" src="assets/portfolio-banner-art.webp" srcset="assets/portfolio-banner-art-660.webp 660w, assets/portfolio-banner-art.webp 1050w" sizes="(max-width: 680px) 57vw, 680px" width="1050" height="724" alt="" fetchpriority="high"></div>
+  <div class="masthead-slogan"><small>Hochschule Fresenius · Industrie · KI</small><strong lang="de">KI-Workflows.<br>Menschliche Prüfung.</strong></div>
   <img class="masthead-portrait" src="assets/ali-soleimani-portrait.jpeg" alt="Ali Soleimani" decoding="async">
  </div>
  <div class="masthead-body">
-  <div class="masthead-identity"><div><div class="eyebrow"><span class="dot"></span>Köln, Deutschland</div><h1>Ali <span>Soleimani</span></h1></div><p class="masthead-availability"><span class="dot"></span>Offen für Praktika und Werkstudententätigkeiten</p></div>
+  <div class="masthead-identity"><div><div class="eyebrow"><span class="dot"></span>Köln, Deutschland</div><h1>Ali <span>Soleimani</span></h1></div><p class="masthead-availability"><span class="dot"></span>Pflichtpraktikum / Werkstudent · NRW · Start Jan.–März 2027</p></div>
   <ul class="masthead-roles" aria-label="Berufliche Schwerpunkte"><li>Gestaltung und Bewertung von KI-Workflows</li><li>Beschaffung &amp; Supply Chain</li><li>EPC-Projektkoordination</li></ul>
-  <div class="masthead-summary"><div class="masthead-actions" role="group" aria-label="Direktlinks"><a class="masthead-shortcut masthead-shortcut-primary" href="about-de.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg><span>Über mich</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/in/alisoleimani-de/" target="_blank" rel="noopener" data-umami-event="contact-linkedin-profile"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></svg><span>LinkedIn-Profil</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/messaging/compose/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA&amp;recipient=ACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA" target="_blank" rel="noopener" data-umami-event="contact-linkedin-message"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#0A66C2"/><g transform="translate(-.6 -1.6) scale(.88)"><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></g><path d="M14.4 12.5h5.4a3.1 3.1 0 0 1 3.1 3.1v2.2a3.1 3.1 0 0 1-3.1 3.1h-1.9l-3.8 2v-2a3.1 3.1 0 0 1-2.8-3.1v-2.2a3.1 3.1 0 0 1 3.1-3.1Z" fill="#0A66C2" stroke="#fff" stroke-width="1.15"/><path d="M14.7 16h4.8m-4.8 2h3.2" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg><span>LinkedIn-Nachricht</span></a><a class="masthead-shortcut masthead-shortcut-primary" href="contact-de.html#contact-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Nachricht schreiben</span></a></div></div>
+  <div class="masthead-intro"><p>Ich verbinde Industrieeinkauf und Projektkoordination mit KI-Workflow-Design: Prozesse erfassen, Nachweise nachvollziehbar machen und menschliche Prüfungen in den Ablauf integrieren.</p><small>Pflichtpraktikum: mindestens 20 Wochen / 100 Arbeitstage / 600 Stunden, ab 30 Std./Woche.</small><a class="cv-primary" href="assets/Ali_Soleimani_Lebenslauf.pdf" data-umami-event="cv-download">Lebenslauf herunterladen (PDF)</a></div><div class="masthead-summary"><div class="masthead-actions" role="group" aria-label="Direktlinks"><a class="masthead-shortcut masthead-shortcut-primary" href="about-de.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg><span>Über mich</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/in/alisoleimani-de/" target="_blank" rel="noopener" data-umami-event="contact-linkedin-profile"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></svg><span>LinkedIn-Profil</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/messaging/compose/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA&amp;recipient=ACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA" target="_blank" rel="noopener" data-umami-event="contact-linkedin-message"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#0A66C2"/><g transform="translate(-.6 -1.6) scale(.88)"><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></g><path d="M14.4 12.5h5.4a3.1 3.1 0 0 1 3.1 3.1v2.2a3.1 3.1 0 0 1-3.1 3.1h-1.9l-3.8 2v-2a3.1 3.1 0 0 1-2.8-3.1v-2.2a3.1 3.1 0 0 1 3.1-3.1Z" fill="#0A66C2" stroke="#fff" stroke-width="1.15"/><path d="M14.7 16h4.8m-4.8 2h3.2" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg><span>LinkedIn-Nachricht</span></a><a class="masthead-shortcut masthead-shortcut-primary" href="contact-de.html#contact-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Nachricht schreiben</span></a></div></div>
  </div>
 </section>
 <section class="wrap learning-project featured-ai" aria-labelledby="featured-ai-title"><div class="learning-project-copy"><div class="eyebrow"><span class="dot"></span>AUSGEWÄHLTES PROJEKT · HOCHSCHULE FRESENIUS × KUKUK</div><h2 id="featured-ai-title">KI-Workflows gestalten und bewerten</h2><p>In einem Hochschulprojekt mit Praxispartner erfasste ich einen achtstufigen Arbeitsablauf, plante nachvollziehbare Nachweise und fachliche Prüfung durch Menschen und bereitete den Pilot- und Übergabeplan vor.</p></div><div class="learning-project-links"><a class="learning-project-entry" href="ai-workflow-de.html" data-umami-event="ai-workflow-feature">KI-Workflow entdecken <span aria-hidden="true">↗</span></a><a class="text-link" href="kukuk-case-study-de.html">KUKUK-Fallstudie lesen</a><small>Konzept und Pilotplanung · Kein Produktiveinsatz</small></div></section>
 <section class="wrap focus-cards" aria-label="Berufliche Schwerpunkte im Überblick"><article><small>01 / ANGEWANDTE KI</small><strong>KI-Workflows gestalten und bewerten</strong></article><article><small>02 / INDUSTRIE</small><strong>Beschaffung und EPC-Projekte</strong></article><article><small>03 / FRESENIUS</small><strong>Lehre im strategischen Einkauf</strong></article></section>
-<section class="wrap project-tools" aria-label="Interaktive Projektwerkzeuge"><a class="project-tool" href="https://alisoleimani.de/deutsch" data-umami-event="deutat-open"><span class="project-tool-brand"><img class="project-tool-logo" src="assets/logo/deutat.png" alt="" width="42" height="42" decoding="async"><span class="project-tool-copy"><strong>DeuTAT</strong><small>Deutschlernplattform · Beschränkter Zugang</small></span></span><span class="project-tool-arrow" aria-hidden="true">↗</span></a><a class="project-tool" href="https://protat.alisoleimani.de/" data-umami-event="sotat-open"><span class="project-tool-copy"><strong>SoTAT</strong><small>Sourcing Training &amp; Application Tool</small></span><span class="project-tool-arrow" aria-hidden="true">↗</span></a></section>
-<section class="wrap facts" aria-label="Auf einen Blick"><div><span class="label">INDUSTRIEERFAHRUNG</span><strong>10 <small>Jahre</small></strong></div><div><span class="label">AKTUELLE LEHRTÄTIGKEIT</span><strong>Strategic Sourcing</strong><p>Hochschule Fresenius</p></div><div class="study"><span class="label">AKTUELLES STUDIUM</span><strong>M.A. International Management</strong><p>Hochschule Fresenius · Köln</p></div></section>
+<section class="wrap project-tools" aria-label="Interaktive Projektwerkzeuge"><a class="project-tool" href="https://alisoleimani.de/deutsch" data-umami-event="deutat-open"><span class="project-tool-brand"><img class="project-tool-logo" src="assets/logo/deutat.svg" alt="" width="42" height="42" decoding="async"><span class="project-tool-copy"><strong>DeuTAT</strong><small>Deutschlernplattform · Beschränkter Zugang</small></span></span><span class="project-tool-arrow" aria-hidden="true">↗</span></a><a class="project-tool" href="https://protat.alisoleimani.de/" data-umami-event="sotat-open"><span class="project-tool-brand"><img class="project-tool-logo" src="assets/logo/sotat.svg" alt="" width="42" height="42" decoding="async"><span class="project-tool-copy"><strong>SoTAT</strong><small>Sourcing Training &amp; Application Tool</small></span></span><span class="project-tool-arrow" aria-hidden="true">↗</span></a></section>
+<section class="wrap facts" aria-label="Auf einen Blick"><div><span class="label">INDUSTRIEERFAHRUNG</span><strong>≈10 <small>Jahre</small></strong></div><div><span class="label">AKTUELLE LEHRTÄTIGKEIT</span><strong>Strategic Sourcing</strong><p>Hochschule Fresenius</p></div><div class="study"><span class="label">AKTUELLES STUDIUM</span><strong>M.A. International Management</strong><p>Hochschule Fresenius · Köln</p></div></section>
 
-<section class="bring" id="what-i-bring"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">WHAT I BRING</div><h2>Erfahrung, die verbindet.</h2></div><a class="text-link" href="about-de.html">Mein Profil im Detail ↗</a></div><div class="bring-grid"><article><span class="number">01</span><h3>Einkauf</h3><p>Strategischer Einkauf, Lieferantenauswahl und Verhandlungen.</p></article><article><span class="number">02</span><h3>Projektkoordination</h3><p>Engineering, Lieferanten und Projektteams zusammenbringen.</p></article><article><span class="number">03</span><h3>Kaufmännische Perspektive</h3><p>Verträge bewerten. Kosten verstehen. Klar kommunizieren.</p></article><article><span class="number">04</span><h3>Internationales Umfeld</h3><p>Lieferanten und Stakeholder in Europa und Asien koordinieren.</p></article></div></div></section>
+<section class="wrap proof-facts" aria-label="Industrieerfahrung"><article><strong>8</strong><span>Industrieprojekte auf nationaler Ebene</span></article><article><strong>30+</strong><span>Internationale Lieferanten in Europa und Asien</span></article><article><strong>≈25%</strong><span>Kürzere Beschaffungsdurchlaufzeit · Beitrag im Team</span></article></section><section class="bring" id="what-i-bring"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">WAS ICH MITBRINGE</div><h2>Erfahrung, die verbindet.</h2></div><a class="text-link" href="about-de.html">Mein Profil im Detail ↗</a></div><div class="bring-grid"><article><span class="number">01</span><h3>Einkauf</h3><p>Strategischer Einkauf, Lieferantenauswahl und Verhandlungen.</p></article><article><span class="number">02</span><h3>Projektkoordination</h3><p>Engineering, Lieferanten und Projektteams zusammenbringen.</p></article><article><span class="number">03</span><h3>Kaufmännische Perspektive</h3><p>Verträge bewerten. Kosten verstehen. Klar kommunizieren.</p></article><article><span class="number">04</span><h3>Internationales Umfeld</h3><p>Lieferanten und Stakeholder in Europa und Asien koordinieren.</p></article></div></div></section>
 <section class="wrap contact" id="contact"><div class="contact-details"><h2>Kontakt</h2><div class="masthead-actions contact-actions" role="group" aria-label="Kontakt- und Profillinks"><a class="masthead-shortcut masthead-shortcut-primary" href="about-de.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg><span>Über mich</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/in/alisoleimani-de/" target="_blank" rel="noopener" data-umami-event="contact-linkedin-profile"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></svg><span>LinkedIn-Profil</span></a><a class="masthead-shortcut" href="https://www.linkedin.com/messaging/compose/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA&amp;recipient=ACoAABD9ihsBNivSeXfnGoExPw-sQJN_sr99YqA" target="_blank" rel="noopener" data-umami-event="contact-linkedin-message"><svg viewBox="0 0 24 24" fill="none" stroke="none" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3" fill="#0A66C2"/><g transform="translate(-.6 -1.6) scale(.88)"><g fill="#fff"><circle cx="7.5" cy="8" r="1.25"/><path d="M6.4 10.3h2.2v7.3H6.4zm4 0h2.1v1a2.6 2.6 0 0 1 2.3-1.2c2 0 2.7 1.2 2.7 3v4.5h-2.2v-4c0-1-.3-1.6-1.2-1.6s-1.5.7-1.5 1.7v3.9h-2.2z"/></g></g><path d="M14.4 12.5h5.4a3.1 3.1 0 0 1 3.1 3.1v2.2a3.1 3.1 0 0 1-3.1 3.1h-1.9l-3.8 2v-2a3.1 3.1 0 0 1-2.8-3.1v-2.2a3.1 3.1 0 0 1 3.1-3.1Z" fill="#0A66C2" stroke="#fff" stroke-width="1.15"/><path d="M14.7 16h4.8m-4.8 2h3.2" stroke="#fff" stroke-width="1" stroke-linecap="round"/></svg><span>LinkedIn-Nachricht</span></a><a class="masthead-shortcut masthead-shortcut-primary" href="contact-de.html#contact-form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Nachricht schreiben</span></a></div></div><div class="signature"><img src="assets/logo/ali-signature.png" alt="Ali Soleimani signature" loading="lazy"></div></section></main>
-<footer data-portfolio-footer class="wrap"><span>© 2026 Ali Soleimani</span><span>Köln · Deutschland</span><a href="#main">Nach oben ↑</a><a class="portfolio-form-footer-link" href="contact-de.html#contact-form">Kontaktformular</a><small>Diese Seite nutzt Umami für Besucherstatistiken ohne Cookies. <a href="https://umami.is/privacy" rel="noreferrer">Datenschutz bei Umami</a></small></footer></body></html>
+<footer data-portfolio-footer class="wrap"><span>© 2026 Ali Soleimani</span><span>Köln · Deutschland</span><a href="#main">Nach oben ↑</a><a class="portfolio-form-footer-link" href="contact-de.html#contact-form">Kontaktformular</a><small>Diese Seite nutzt Google Analytics und Umami für Besuchsstatistiken. <a href="https://policies.google.com/privacy" rel="noreferrer">Google-Datenschutz</a> · <a href="https://umami.is/privacy" rel="noreferrer">Umami-Datenschutz</a> · <a href="analytics-opt-out.html?lang=de">Statistik-Einstellungen für diesen Browser</a>.</small></footer></body></html>

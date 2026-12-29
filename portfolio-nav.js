@@ -48,6 +48,17 @@
   function measure() {
     document.documentElement.style.setProperty('--portfolio-header-offset', Math.ceil(header.getBoundingClientRect().height + 18) + 'px');
   }
+  const links=header.querySelector('.psh-links');
+  const mobile=document.createElement('button');
+  mobile.type='button'; mobile.className='psh-mobile-menu'; mobile.textContent=document.documentElement.lang === 'de' ? 'Menü' : 'Menu';
+  links.id = 'portfolio-nav-links'; mobile.setAttribute('aria-controls', links.id); mobile.setAttribute('aria-expanded','false');
+  links.before(mobile);
+  function toggleMobile(open) {
+    header.classList.toggle('psh-mobile-open',open); mobile.setAttribute('aria-expanded',String(open)); if (!open) show(null); measure();
+  }
+  mobile.addEventListener('click',()=>toggleMobile(mobile.getAttribute('aria-expanded')!=='true'));
+  header.addEventListener('keydown',e=>{if(e.key==='Escape' && header.classList.contains('psh-mobile-open') && !active){toggleMobile(false);mobile.focus();}});
+  links.addEventListener('click',e=>{if(e.target.closest('a'))toggleMobile(false)});
   header.classList.add('psh-enhanced');
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(header);

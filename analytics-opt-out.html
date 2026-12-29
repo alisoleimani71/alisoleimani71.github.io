@@ -44,7 +44,20 @@
       "use strict";
       const U = "umami.disabled";
       const G = "ga_disabled";
+      const requested = new URLSearchParams(location.search).get("lang");
+      const lang = ['en','de'].includes(requested) ? requested : 'fa';
+      const copy = {
+        en:{title:'Browser analytics settings',intro:'Disable analytics to exclude this browser’s visits from Umami and Google Analytics on the main website.',loading:'Checking browser settings…',disable:'Disable analytics',enable:'Enable analytics again',fine:'This setting applies only to this domain and browser profile. Repeat for other devices or after clearing site data. Previous visits are not deleted.',back:'Return to website',off:'✓ Analytics is disabled for this browser.',partial:'Analytics is partially disabled. Select Disable analytics to disable both services.',on:'Analytics is enabled for this browser.',error:'This browser prevented saving settings. Opt-out could not be verified.',saveError:'Settings could not be saved. Opt-out could not be verified.'},
+        de:{title:'Statistik-Einstellungen für diesen Browser',intro:'Deaktivieren Sie die Statistik, damit Besuche dieses Browsers auf der Hauptwebsite nicht bei Umami oder Google Analytics erfasst werden.',loading:'Browser-Einstellungen werden geprüft…',disable:'Statistik deaktivieren',enable:'Statistik wieder aktivieren',fine:'Diese Einstellung gilt nur für diese Domain und dieses Browserprofil. Wiederholen Sie sie auf anderen Geräten oder nach dem Löschen von Website-Daten. Frühere Besuche werden nicht gelöscht.',back:'Zurück zur Website',off:'✓ Die Statistik ist für diesen Browser deaktiviert.',partial:'Die Statistik ist teilweise deaktiviert. Wählen Sie „Statistik deaktivieren“, um beide Dienste zu deaktivieren.',on:'Die Statistik ist für diesen Browser aktiviert.',error:'Der Browser verhindert das Speichern. Die Deaktivierung konnte nicht bestätigt werden.',saveError:'Speichern fehlgeschlagen. Die Deaktivierung konnte nicht bestätigt werden.'},
+        fa:{off:'✓ ثبت بازدید در این مرورگر غیرفعال است.',partial:'بخشی از ثبت آمار غیرفعال است. برای غیرفعال کردن هر دو ابزار، دکمه اول را بزنید.',on:'ثبت بازدید در این مرورگر فعال است.',error:'مرورگر اجازه ذخیره تنظیم را نمی‌دهد. غیرفعال شدن ثبت بازدید تأیید نشد.',saveError:'ذخیره تنظیم انجام نشد. غیرفعال شدن ثبت بازدید تأیید نشد.'}
+      }[lang];
       const status = document.getElementById("status");
+      if (lang !== 'fa') {
+        document.documentElement.lang=lang; document.documentElement.dir='ltr'; document.title=copy.title+' | Ali Soleimani';
+        document.querySelector('h1').textContent=copy.title;document.querySelector('main > p').textContent=copy.intro;status.textContent=copy.loading;document.querySelector('.fine').textContent=copy.fine;
+        document.querySelector('main > a').textContent=copy.back;document.querySelector('main > a').href=lang==='de'?'index-de.html':'index.html';
+        document.getElementById('disable').textContent=copy.disable;document.getElementById('enable').textContent=copy.enable;
+      }
       const disable = document.getElementById("disable");
       const enable = document.getElementById("enable");
       function render() {
@@ -52,15 +65,13 @@
           const u = !!localStorage.getItem(U);
           const g = localStorage.getItem(G) === "true";
           status.dataset.state = u && g ? "off" : "on";
-          status.textContent = u && g ? "✓ ثبت بازدید در این مرورگر غیرفعال است." :
-            u || g ? "بخشی از ثبت آمار غیرفعال است. برای غیرفعال کردن هر دو ابزار، دکمه اول را بزنید." :
-            "ثبت بازدید در این مرورگر فعال است.";
+          status.textContent = u && g ? copy.off : u || g ? copy.partial : copy.on;
           disable.disabled = u && g;
           enable.disabled = !u && !g;
           return true;
         } catch (_) {
           status.dataset.state = "error";
-          status.textContent = "مرورگر اجازه ذخیره تنظیم را نمی‌دهد. غیرفعال شدن ثبت بازدید تأیید نشد.";
+          status.textContent = copy.error;
           disable.disabled = enable.disabled = true;
           return false;
         }
@@ -77,7 +88,7 @@
           render();
         } catch (_) {
           status.dataset.state = "error";
-          status.textContent = "ذخیره تنظیم انجام نشد. غیرفعال شدن ثبت بازدید تأیید نشد.";
+          status.textContent = copy.saveError;
         }
       }
       disable.addEventListener("click", function () { change(true); });
