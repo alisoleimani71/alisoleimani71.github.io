@@ -151,3 +151,6 @@ body{background:radial-gradient(ellipse at 86% 20%,#ddf0ef 0,transparent 48%),va
 .project-tool-copy strong{font-size:14px;color:#084f59}.project-tool-copy small{font-size:11px;line-height:1.35;color:var(--muted)}
 .project-tool-arrow{flex:none;color:var(--green);font-size:18px}
 @media(max-width:680px){.project-tools{grid-template-columns:1fr;gap:7px;margin:0 auto 18px}.project-tool{padding:9px 12px;min-height:48px}}
+
+.project-tool-brand{display:flex;align-items:center;gap:12px;min-width:0}.project-tool-logo{display:block;width:42px;height:42px;border-radius:10px;flex:none;object-fit:contain}
+@media(max-width:680px){.project-tool-logo{width:36px;height:36px}.project-tool-brand{gap:9px}}
