@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: 0BSD
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. -->
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Köln • Bahnradar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08172d;color:white;font:15px system-ui,sans-serif;--mint:#68efd0}header,nav,footer,.flex{display:flex;align-items:center;gap:10px}header{padding:16px 3%;background:#102641}header b{font-size:21px;letter-spacing:-.7px}em{color:var(--mint);font-style:normal}time{margin-left:auto;font: bold 19px monospace}main{display:grid;grid-template-columns: minmax(390px,36%) 1fr;height:calc(100dvh - 112px)}section{min-height:0;display:flex;flex-direction:column}article{position:relative}#map{height:100%;background:#dae4ee}nav{padding:14px 16px 0;flex-wrap:wrap}input,button,select{font:inherit;border:0;border-radius:8px;padding:10px;background:#1d3858;color:white;cursor:pointer}input{width:100%;background:#fff;color:#08172d;cursor:text}form{flex:1;min-width:170px}button:hover,button.on{background:var(--mint);color:#082130}h1{font-size:23px;margin:12px 16px 4px}small,footer,a,#status,#count{color:#afc5dc;font-size:12px}#status,#count{margin:3px 16px}#rows{overflow:auto;flex:1}.row,.labels{display:grid;grid-template-columns:59px 69px 1fr 40px;align-items:center;gap:6px;padding:13px 15px;text-align:left;width:100%;border-radius:0;background:#102b54;border-bottom:1px solid #294567}.labels{background:none;color:#b8cce4;font-size:12px;padding-block:8px}.row:hover,.row.on{background:#204779;color:white;box-shadow:inset 4px 0 var(--mint)}.row span{overflow-wrap:anywhere}.row strong{font: bold 17px monospace}.row small{display:block;margin-top:3px}.late{color:#ffb581}.badge,.train{color:white;background:var(--c);padding:4px;text-align:center;border-radius:5px;font:bold 13px system-ui}.train{white-space:nowrap;width:max-content;border:2px solid white;box-shadow:0 2px 6px #0005;transform:translate(-50%,-100%)}.train:after{content:'';position:absolute;bottom:-7px;left:45%;border:4px solid transparent;border-top-color:white}.overlay{position:absolute;z-index:500;top:12px;right:12px;background:#08172df2;padding:10px;border-radius:12px;max-width:76%;box-shadow:0 3px 15px #0002}.overlay button{font-size:13px;padding:8px}.overlay small{display:block;margin-top:6px}#detail{max-height:23vh;overflow:auto;background:#143657;padding:10px 16px;font-size:13px}#detail div{padding:5px 0;border-bottom:1px solid #ffffff20}footer{min-height:46px;padding:8px 2%;flex-wrap:wrap}footer a{color:var(--mint)}#hits{max-height:32vh;overflow:auto}#hits button{display:block;width:100%;text-align:left;border-bottom:1px solid #08172d}
+@media(max-width:820px){main{display:flex;flex-direction:column;height:auto}article{order:-1;height:38dvh}header{padding:10px}header b{font-size:17px}time{font-size:15px}#rows{min-height:180px;max-height:65vh;flex:auto}nav{padding:9px 10px 0;gap:6px}h1{font-size:19px}.overlay{top:6px;right:6px;padding:6px}.row,.labels{padding:10px;grid-template-columns:53px 57px 1fr 35px}footer{font-size:11px}}
+</style>
+<header><b><em>◉ KÖLN</em> / Bahnradar</b><time id="clock"></time><button id="refresh" title="Aktualisieren">↻</button></header>
+<main><section><nav><form id="form"><input id="q" autocomplete="off" placeholder="Station in Köln suchen …" aria-label="Station suchen"></form><button id="home">Holweide</button><button id="hbf">Hbf</button></nav>
+<div id="hits"></div><h1 id="title">Köln Holweide S-Bahn</h1><div id="status" role="status">Lade Fahrplan …</div>
+<nav><button id="dep" class="on">Abfahrt</button><button id="arr">Ankunft</button><select id="line" aria-label="Linie"><option value="">Alle Linien</option></select></nav>
+<div class="labels"><span>Zeit</span><span>Linie</span><span id="dir">Richtung</span><span>Gleis</span></div>
+<div hidden id="detail"></div><div id="rows"></div></section>
+<article><div id="map"></div><div class="overlay"><div class="flex"><button id="local">Station</button><button id="all">Alle Züge</button><button id="city">Köln</button></div><small id="count"></small><small>Positionen geschätzt · kein GPS</small></div></article></main>
+<footer>Nächste 30 Min. · Nur Fahrten mit Halt · Linien verbinden Halte schematisch · <a id="db" href="https://db.info/">DB Info</a><a href="https://www.kvb.koeln/qr/haltestellen/">KVB</a><a href="https://transitous.org/sources/">Transitous & Datenquellen</a><a href="/">Ali Soleimani</a><a href="https://github.com/alisoleimani71/alisoleimani71.github.io/tree/main/train">Code</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'}),hm=t=>fmt.format(new Date(t)),xy=p=>[p.lat,p.lon],home={name:'Köln Holweide S-Bahn',lat:50.97627,lon:7.041235,stopId:'de-DELFI_de:05315:19401'},central={name:'Köln Hbf',lat:50.943,lon:6.9587}
+const map=L.map('map',{preferCanvas:true}).setView(xy(home),12)
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
+const group=()=>L.layerGroup().addTo(map),dots=group(),paths=group(),cars=group(),pin=L.circleMarker(xy(home),{radius:10,color:'#08172d',fillColor:'#63ffca',fillOpacity:1,weight:4}).addTo(map)
+const modes='TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,RAIL,METRO'
+let stations=[home,central],station=home,events=[],arrival=false,focusId='',seq=0,last=0,markers=[],busy=false
+function node(tag,txt,c){let e=document.createElement(tag);e.textContent=txt||'';if(c)e.className=c;return e}
+async function api(path,params){
+ let r=await fetch('https://api.transitous.org/api/v6/'+path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(18000)})
+ if(!r.ok)throw Error(r.status);return r.json()
+}
+function choose(s){
+ station=s;$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
+ $('db').href='https://db.info/'+(/Holweide S-Bahn/.test(s.name)?'koeln-holweide/abfahrt':/Köln Hbf/.test(s.name)?'koeln-hbf/abfahrt':'')
+ pin.setLatLng(xy(s));map.setView(xy(s),12);events=[];last=0;focusId='';$('line').value='';draw();loadBoard()
+}
+async function catalogue(){
+ try{
+ let data=await api('map/stops',{min:'50.81,6.76',max:'51.095,7.19',grouped:true})
+ stations=data.filter(p=>p.stopId&&p.modes?.some(m=>modes.split(',').includes(m))).sort((a,b)=>b.importance-a.importance)
+ if(!stations.length)throw Error()
+ dots.clearLayers()
+ for(const s of stations){
+ let urban=s.modes.every(m=>!m.includes('RAIL')&&m!='SUBURBAN')
+ L.circleMarker(xy(s),{radius:urban?5:7,color:'white',weight:2,fillOpacity:1,fillColor:urban?'#37618a':'#09264c'}).addTo(dots).bindTooltip(node('b',s.name)).on('click',()=>choose(s))
+ }
+ pin.bringToFront();search()
+ }catch{$('q').placeholder='Stationsliste fehlt · ↻'}
+}
+const norm=v=>v.toLowerCase().replaceAll('oe','ö').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
+function search(){
+ let q=norm($('q').value);$('hits').replaceChildren();if(!q)return
+ for(let s of stations.filter(s=>norm(s.name).includes(q))){
+ let b=node('button',s.name);b.onclick=()=>choose(s);$('hits').append(b)
+ }
+ if(!$('hits').children.length)$('hits').textContent='Keine Station gefunden'
+}
+$('q').oninput=search;$('form').onsubmit=e=>{e.preventDefault();$('hits').firstElementChild?.click()}
+$('home').onclick=()=>choose(home);$('hbf').onclick=()=>choose(stations.find(s=>/Köln Hbf$/.test(s.name))||central)
+function label(e){return e.displayName||e.routeShortName||e.tripShortName||e.mode}
+function color(e){return e.mode=='SUBURBAN'?'#047455':/TRAM|SUBWAY|METRO/.test(e.mode)?'#9a4082':/LONG|HIGH/.test(e.mode)?'#c53144':'#1758ae'}
+function at(e){return Date.parse(e.place[e.in?'arrival':'departure']||e.place[e.in?'scheduledArrival':'scheduledDeparture'])}
+function off(e){return e.cancelled||e.tripCancelled||e.place.cancelled}
+async function loadBoard(){
+ let id=++seq;busy=true;$('status').textContent='Lade Fahrplan …'
+ let p=station.stopId?{stopId:station.stopId}:{center:xy(station).join(','),radius:160}
+ let res=await Promise.allSettled([false,true].map(async inbound=>{
+ let data=await api('stoptimes',{...p,arriveBy:inbound,direction:'LATER',mode:modes,window:1800,fetchStops:true,withAlerts:false})
+ return data.stopTimes.map(e=>({...e,in:inbound}))
+ }))
+ if(id!==seq)return
+ busy=false
+ if(res.every(x=>!x.value)){
+ $('status').textContent='Abruf fehlgeschlagen · '+(last?'Stand '+hm(last):'Bitte ↻ oder DB / KVB nutzen');return
+ }
+ events=res.flatMap(x=>x.value||[]).filter(e=>Number.isFinite(at(e))).sort((a,b)=>at(a)-at(b));last=Date.now()
+ $('status').textContent=(res.some(x=>!x.value)?'Unvollständig · ':'')+'Stand '+hm(last)+' · '+events.filter(e=>e.realTime).length+' Meldungen mit Echtzeitdaten · 30 Min.'
+ let sel=$('line'),old=sel.value;sel.replaceChildren(new Option('Alle Linien',''))
+ for(let l of [...new Set(events.map(label))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true})))sel.add(new Option(l,l))
+ sel.value=old; if(sel.selectedIndex<0)sel.selectedIndex=0
+ draw()
+}
+function services(){
+ let trips=new Map()
+ for(let e of events){
+ if($('line').value&&label(e)!=$('line').value)continue
+ let t=trips.get(e.tripId)||{e,pre:[],post:[]}
+ if(e.in)t.pre=e.previousStops||[];else t.post=e.nextStops||[]
+ if(!e.in)t.e=e
+ trips.set(e.tripId,t)
+ }
+ for(let t of trips.values())t.points=[...t.pre,t.e.place,...t.post].filter(p=>!p.cancelled&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)).sort((a,b)=>start(a)-start(b))
+ return trips
+}
+const start=p=>Date.parse(p.arrival||p.departure||p.scheduledArrival||p.scheduledDeparture),end=p=>Date.parse(p.departure||p.arrival||p.scheduledDeparture||p.scheduledArrival)
+function position(points,now){
+ for(let i=0;i<points.length;i++){
+ let p=points[i],n=points[i+1]
+ if(start(p)<=now&&now<=end(p))return xy(p)
+ if(n&&end(p)<now&&now<start(n)){
+ let f=(now-end(p))/(start(n)-end(p))
+ return [p.lat+(n.lat-p.lat)*f,p.lon+(n.lon-p.lon)*f]
+ }
+ }
+}
+function select(id){focusId=id;draw(true)}
+function draw(fit=false){
+ paths.clearLayers();cars.clearLayers();markers=[];let trips=services()
+ if(!trips.has(focusId))focusId=''
+ let list=$('rows'),detail=$('detail');list.replaceChildren();detail.replaceChildren();detail.hidden=!focusId
+ $('dep').classList.toggle('on',!arrival);$('arr').classList.toggle('on',arrival);$('dir').textContent=arrival?'Von':'Richtung'
+ for(let e of events){
+ if(e.in!==arrival||!trips.has(e.tripId))continue
+ let row=node('button','','row'+(focusId===e.tripId?' on':'')),time=node('strong',hm(at(e))),badge=node('b',label(e),'badge'),dest=node('span',arrival?e.tripFrom?.name||'–':e.headsign||e.tripTo?.name||'–'),track=node('b',e.place.track||e.place.scheduledTrack||'–')
+ let delay=Math.round((at(e)-Date.parse(e.place[arrival?'scheduledArrival':'scheduledDeparture']))/60000)
+ if(delay&& !off(e))time.append(node('small',(delay>0?'+':'')+delay+' min','late'))
+ dest.append(node('small',off(e)?'Fällt aus':e.realTime?'Echtzeit':'Fahrplan',off(e)?'late':''))
+ badge.style.setProperty('--c',color(e));row.append(time,badge,dest,track);row.onclick=()=>select(e.tripId);list.append(row)
+ }
+ if(!list.children.length)list.append(node('p',last?'Keine Fahrten im Zeitfenster':'—','labels'))
+ for(let [id,t] of trips){
+ if(focusId&&id!==focusId)continue
+ let {e,points}=t,c=color(e)
+ if(focusId){
+ let back=node('button','← Alle');back.onclick=()=>select('');detail.append(back,node('b','  '+label(e)+' → '+e.headsign+(off(e)?' · Fällt aus':'')))
+ for(let p of points){
+ let d=node('div',(Number.isFinite(start(p))?hm(start(p)):'–')+'   '+p.name);if(p===e.place)d.style.color='#68efd0';detail.append(d)
+ L.circleMarker(xy(p),{radius:4,weight:2,color:c,fillColor:'white',fillOpacity:1}).addTo(paths).bindTooltip(node('b',p.name))
+ }
+ if(fit&&points.length)map.fitBounds(points.map(xy),{padding:[40,45],maxZoom:13})
+ }
+ if(off(e))continue
+ if(points.length>1)L.polyline(points.map(xy),{color:c,weight:focusId?4:2,opacity:focusId ? .9 : .34,dashArray:'6 5',interactive:false}).addTo(paths)
+ let chip=node('div','▣ '+label(e),'train');chip.style.setProperty('--c',c)
+ let m=L.marker(xy(station),{icon:L.divIcon({html:chip,className:'',iconSize:[0,0]}),title:label(e)+' → '+e.headsign}).bindTooltip(node('span',label(e)+' → '+e.headsign+' · '+hm(at(e)))).on('click',()=>select(id))
+ markers.push({m,points})
+ }
+ tick()
+}
+function tick(){
+ let now=Date.now();$('clock').textContent=hm(now)+' Köln'
+ let n=0
+ for(let {m,points} of markers){
+ let pos=position(points,now)
+ if(!pos||now-last>180000){cars.removeLayer(m);continue}
+ n++;m.setLatLng(pos);if(!cars.hasLayer(m))cars.addLayer(m)
+ }
+ $('count').textContent=n+' von '+markers.length+' mit Position · beide Richtungen'
+}
+$('all').onclick=()=>{select('');map.fitBounds([xy(station),...cars.getLayers().map(m=>m.getLatLng())],{padding:[46,60],maxZoom:12})}
+$('local').onclick=()=>{select('');map.setView(xy(station),13)}
+$('city').onclick=()=>{select('');map.setView([50.944,6.965],11)}
+$('dep').onclick=()=>{arrival=false;select('')};$('arr').onclick=()=>{arrival=true;select('')};$('line').onchange=()=>select('')
+$('refresh').onclick=()=>{if(stations.length<=2)catalogue();if(!busy)loadBoard()}
+setInterval(tick,5000);setInterval(()=>{if(!document.hidden&&!busy)loadBoard()},90000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&Date.now()-last>90000)loadBoard()})
+catalogue();choose(home)
+</script></html>
