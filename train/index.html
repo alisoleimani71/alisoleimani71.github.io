@@ -7,14 +7,15 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08172d;color:white;font:15px system-ui,sans-serif;--mint:#68efd0}header,nav,footer,.flex{display:flex;align-items:center;gap:10px}header{padding:16px 3%;background:#102641}header b{font-size:21px;letter-spacing:-.7px}em{color:var(--mint);font-style:normal}time{margin-left:auto;font: bold 19px monospace}main{display:grid;grid-template-columns: minmax(390px,36%) 1fr;height:calc(100dvh - 112px)}section{min-height:0;display:flex;flex-direction:column}article{position:relative}#map{height:100%;background:#dae4ee}nav{padding:14px 16px 0;flex-wrap:wrap}input,button,select{font:inherit;border:0;border-radius:8px;padding:10px;background:#1d3858;color:white;cursor:pointer}input{width:100%;background:#fff;color:#08172d;cursor:text}form{flex:1;min-width:170px}button:hover,button.on{background:var(--mint);color:#082130}h1{font-size:23px;margin:12px 16px 4px}small,footer,a,#status,#count{color:#afc5dc;font-size:12px}#status,#count{margin:3px 16px}#rows{overflow:auto;flex:1}.row,.labels{display:grid;grid-template-columns:59px 69px 1fr 40px;align-items:center;gap:6px;padding:13px 15px;text-align:left;width:100%;border-radius:0;background:#102b54;border-bottom:1px solid #294567}.labels{background:none;color:#b8cce4;font-size:12px;padding-block:8px}.row:hover,.row.on{background:#204779;color:white;box-shadow:inset 4px 0 var(--mint)}.row span{overflow-wrap:anywhere}.row strong{font: bold 17px monospace}.row small{display:block;margin-top:3px}.late{color:#ffb581}.badge,.train{color:white;background:var(--c);padding:4px;text-align:center;border-radius:5px;font:bold 13px system-ui}.train{white-space:nowrap;width:max-content;border:2px solid white;box-shadow:0 2px 6px #0005;transform:translate(-50%,-100%)}.train:after{content:'';position:absolute;bottom:-7px;left:45%;border:4px solid transparent;border-top-color:white}.overlay{position:absolute;z-index:500;top:12px;right:12px;background:#08172df2;padding:10px;border-radius:12px;max-width:76%;box-shadow:0 3px 15px #0002}.overlay button{font-size:13px;padding:8px}.overlay small{display:block;margin-top:6px}#detail{max-height:23vh;overflow:auto;background:#143657;padding:10px 16px;font-size:13px}#detail div{padding:5px 0;border-bottom:1px solid #ffffff20}footer{min-height:46px;padding:8px 2%;flex-wrap:wrap}footer a{color:var(--mint)}#hits{max-height:32vh;overflow:auto}#hits button{display:block;width:100%;text-align:left;border-bottom:1px solid #08172d}
 @media(max-width:820px){main{display:flex;flex-direction:column;height:auto}article{order:-1;height:38dvh}header{padding:10px}header b{font-size:17px}time{font-size:15px}#rows{min-height:180px;max-height:65vh;flex:auto}nav{padding:9px 10px 0;gap:6px}h1{font-size:19px}.overlay{top:6px;right:6px;padding:6px}.row,.labels{padding:10px;grid-template-columns:53px 57px 1fr 35px}footer{font-size:11px}}
+#locate{position:absolute;z-index:510;bottom:22px;left:12px;background:var(--mint);color:#082130;font-weight:700;box-shadow:0 2px 9px #0003}#locate:disabled{opacity:.75}#notice:not(:empty){margin:3px 16px;color:var(--mint);font-size:13px}.leaflet-tooltip{max-width:175px;white-space:normal;text-align:center}@media(max-width:820px){article{min-height:290px}}
 </style>
 <header><b><em>◉ KÖLN</em> / Bahnradar</b><time id="clock"></time><button id="refresh" title="Aktualisieren">↻</button></header>
 <main><section><nav><form id="form"><input id="q" autocomplete="off" placeholder="Station in Köln suchen …" aria-label="Station suchen"></form><button id="home">Holweide</button><button id="hbf">Hbf</button></nav>
-<div id="hits"></div><h1 id="title">Köln Holweide S-Bahn</h1><div id="status" role="status">Lade Fahrplan …</div>
+<div id="hits"></div><h1 id="title">Köln Holweide S-Bahn</h1><div id="notice" role="status"></div><div id="status" role="status">Lade Fahrplan …</div>
 <nav><button id="dep" class="on">Abfahrt</button><button id="arr">Ankunft</button><select id="line" aria-label="Linie"><option value="">Alle Linien</option></select></nav>
 <div class="labels"><span>Zeit</span><span>Linie</span><span id="dir">Richtung</span><span>Gleis</span></div>
 <div hidden id="detail"></div><div id="rows"></div></section>
-<article><div id="map"></div><div class="overlay"><div class="flex"><button id="local">Station</button><button id="all">Alle Züge</button><button id="city">Köln</button></div><small id="count"></small><small>Positionen geschätzt · kein GPS</small></div></article></main>
+<article><button id="locate">◎ Mein Standort</button><div id="map"></div><div class="overlay"><div class="flex"><button id="local">Station</button><button id="all">Alle Züge</button><button id="city">Köln</button></div><small id="count"></small><small>Zugpositionen geschätzt · kein GPS</small></div></article></main>
 <footer>Nächste 30 Min. · Nur Fahrten mit Halt · Linien verbinden Halte schematisch · <a id="db" href="https://db.info/">DB Info</a><a href="https://www.kvb.koeln/qr/haltestellen/">KVB</a><a href="https://transitous.org/sources/">Transitous & Datenquellen</a><a href="/">Ali Soleimani</a><a href="https://github.com/alisoleimani71/alisoleimani71.github.io/tree/main/train">Code</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -30,10 +31,12 @@ async function api(path,params){
  if(!r.ok)throw Error(r.status);return r.json()
 }
 function choose(s){
+ clearLocation()
  station=s;$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
  $('db').href='https://db.info/'+(/Holweide S-Bahn/.test(s.name)?'koeln-holweide/abfahrt':/Köln Hbf/.test(s.name)?'koeln-hbf/abfahrt':'')
- pin.setLatLng(xy(s));map.setView(xy(s),12);events=[];last=0;focusId='';$('line').value='';draw();loadBoard()
+ pin.setLatLng(xy(s));map.setView(xy(s),12,{animate:false});events=[];last=0;focusId='';$('line').value='';draw();loadBoard()
 }
+let catalogReady=false,catalogTask
 async function catalogue(){
  try{
  let data=await api('map/stops',{min:'50.81,6.76',max:'51.095,7.19',grouped:true})
@@ -44,7 +47,7 @@ async function catalogue(){
  let urban=s.modes.every(m=>!m.includes('RAIL')&&m!='SUBURBAN')
  L.circleMarker(xy(s),{radius:urban?5:7,color:'white',weight:2,fillOpacity:1,fillColor:urban?'#37618a':'#09264c'}).addTo(dots).bindTooltip(node('b',s.name)).on('click',()=>choose(s))
  }
- pin.bringToFront();search()
+ catalogReady=true;$('q').placeholder='Station in Köln suchen …';pin.bringToFront();search()
  }catch{$('q').placeholder='Stationsliste fehlt · ↻'}
 }
 const norm=v=>v.toLowerCase().replaceAll('oe','ö').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
@@ -151,8 +154,56 @@ $('all').onclick=()=>{select('');map.fitBounds([xy(station),...cars.getLayers().
 $('local').onclick=()=>{select('');map.setView(xy(station),13)}
 $('city').onclick=()=>{select('');map.setView([50.944,6.965],11)}
 $('dep').onclick=()=>{arrival=false;select('')};$('arr').onclick=()=>{arrival=true;select('')};$('line').onchange=()=>select('')
-$('refresh').onclick=()=>{if(stations.length<=2)catalogue();if(!busy)loadBoard()}
+$('refresh').onclick=()=>{if(!catalogReady)catalogTask=catalogue();if(!busy)loadBoard()}
 setInterval(tick,5000);setInterval(()=>{if(!document.hidden&&!busy)loadBoard()},90000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&Date.now()-last>90000)loadBoard()})
-catalogue();choose(home)
+const locationLayer=group(),locate=$('locate'),notice=$('notice')
+let requestId=0
+function clearLocation(){
+ requestId++;locationLayer.clearLayers();notice.textContent='';locate.disabled=false
+}
+function nearest(point,list){
+ let best=null,dist=Infinity
+ for(const s of list){
+  const d=map.distance(point,xy(s))
+  if(d<dist){best=s;dist=d}
+ }
+ return {best,dist}
+}
+locate.onclick=()=>{
+ clearLocation()
+ if(!navigator.geolocation){notice.textContent='Standort nicht verfügbar. Bitte Station wählen.';return}
+ const id=requestId
+ locate.disabled=true;notice.textContent='Standort wird ermittelt …'
+ function failed(e){
+  if(id!==requestId)return
+  locate.disabled=false
+  notice.textContent=e.code===1?'Standort gesperrt. Bitte im Browser erlauben oder Station wählen.':e.code===3?'Zeitüberschreitung. Bitte erneut versuchen.':'Standort nicht verfügbar. Bitte Station wählen.'
+ }
+ try{
+ navigator.geolocation.getCurrentPosition(async ({coords})=>{
+  if(id!==requestId)return
+  const p=[coords.latitude,coords.longitude]
+  if(!L.latLngBounds([50.81,6.76],[51.095,7.19]).contains(p)){
+   locate.disabled=false;notice.textContent='Außerhalb des Kölner Kartengebiets. Bitte Station wählen.';return
+  }
+  notice.textContent='Suche nächste Station …'
+  await catalogTask
+  if(id!==requestId)return
+  if(!catalogReady){locate.disabled=false;notice.textContent='Stationsliste fehlt. Bitte mit ↻ neu laden.';return}
+  const {best,dist}=nearest(p,stations)
+  if(!best){failed({});return}
+  arrival=false;choose(best)
+  const target=xy(best)
+  L.circle(p,{radius:Math.min(coords.accuracy,3000),color:'#1265df',weight:1,fillOpacity:.09,interactive:false}).addTo(locationLayer)
+  L.polyline([p,target],{color:'#1255cf',weight:3,dashArray:'4 6',interactive:false}).addTo(locationLayer)
+  L.circleMarker(p,{radius:7,color:'white',weight:3,fillColor:'#1465f5',fillOpacity:1,interactive:false}).addTo(locationLayer).bindTooltip('Mein Standort',{permanent:true,direction:'bottom'})
+  L.circleMarker(target,{radius:13,color:'#082140',weight:2,fill:false,interactive:false}).addTo(locationLayer).bindTooltip(node('b',best.name),{permanent:true,direction:'top',offset:[0,-10]})
+  map.fitBounds([p,target],{paddingTopLeft:[55,Math.min(135,map.getSize().y*.4)],paddingBottomRight:[55,54],maxZoom:17,animate:false})
+  const distance=dist<1000?Math.round(dist)+' m':(dist/1000).toFixed(1).replace('.',',')+' km'
+  notice.textContent='Nächste Station im Gebiet · '+distance+' Luftlinie · Standort ±'+Math.ceil(coords.accuracy)+' m'
+ },failed,{enableHighAccuracy:true,timeout:14000,maximumAge:0})
+ }catch{failed({})}
+}
+catalogTask=catalogue();choose(home)
 </script></html>
