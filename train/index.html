@@ -50,7 +50,7 @@ async function api(path,params){
 function choose(s){
  searchId++;clearTimeout(searchTimer)
  clearLocation()
- station=s;$('boardKind').value='';resetTravel();$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
+ station=s;$('boardKind').value='';resetTravel();if(!$('travel').hidden&&page==='share')rentals();$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
  $('db').href='https://db.info/'+(/Holweide S-Bahn/.test(s.name)?'koeln-holweide/abfahrt':/Köln Hbf/.test(s.name)?'koeln-hbf/abfahrt':'')
  pin.setLatLng(xy(s));map.setView(xy(s),12,{animate:false});events=[];last=0;focusId='';$('line').value='';draw();loadBoard()
 }
@@ -300,7 +300,7 @@ const groups={route:['Nahverkehr','Bahn','Bus','Fernbus','FlixTrain','FlixBus','
 const localModes=['SUBURBAN','TRAM','SUBWAY','METRO','BUS','REGIONAL_FAST_RAIL','REGIONAL_RAIL']
 const profiles={Nahverkehr:localModes.join(','),Bahn:modes.split(',').filter(x=>/RAIL|LONG_DISTANCE|SUBURBAN/.test(x)).join(','),Bus:'BUS',Fernbus:'COACH',FlixBus:'COACH,BUS',FlixTrain:'LONG_DISTANCE,RAIL',Fähre:'FERRY',Flug:'AIRPLANE'}
 const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n)
-const dateDE=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d).replace(' ','T')
+const dateDE=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(d)).replace(' ','T')
 function isoDE(v){
  let base=Date.parse(v+'Z'),t=base
  for(let i=0;i<2;i++)t+=base-Date.parse(dateDE(t)+'Z')
@@ -309,6 +309,7 @@ function isoDE(v){
 }
 $('when').value=dateDE(Date.now()+300000);$('day').value=$('when').value.slice(0,10)
 const vehicles=group()
+$('passes').ontoggle=()=>{if($('passes').open)$('passes').scrollIntoView({block:'nearest'})}
 function resetTravel(){
  job++;vehicles.clearLayers();offers=[];info='';$('origin').textContent='Start · '+station.name
  if(!$('travel').hidden){if(page==='market')market();else renderOffers()}
@@ -340,6 +341,7 @@ function price(o){
  if(o.covered)return [0,'Vorhandenes Ticket · selbst bestätigt']
  if(o.near&&$('abo').value)return [0,'Voraussichtlich inklusive · '+$('abo').value+' · Gültigkeit prüfen']
  if(o.kvb&&$('kvb').checked&&o.min>0&&o.min<=1440)return [Math.min(9,Math.ceil(o.min/30)-1),'KVB-Rad · aktivierter Vorteil, ohne Zusatzkosten für Sonderzonen']
+ if(o.rate!=null&&o.min>0&&o.raw==null)return [(o.unlock||0)+Math.ceil(o.min)*o.rate,'Eigener Minutentarif · ohne weitere Gebühren']
  if(o.miles&&o.km>0&&o.raw==null)return [1+.79*o.km,'ab · Standard-Pkw, ohne Parken und Zuschläge']
  if(o.raw!=null){
  let pct=o.db&&o.fare?Math.min(+$('bc').value,o.fare==='flex'?50:25):0
@@ -350,17 +352,17 @@ function price(o){
 function edit(box,o){
  let d=node('details','','manual');d.append(node('summary','Preis & Verfügbarkeit ergänzen'))
  function num(key,txt){
-  let l=node('label',txt),i=node('input');i.type='number';i.min='0';i.step='any';i.value=o[key]??'';i.onchange=()=>{o[key]=i.value!==''&&+i.value>=0?+i.value:null;renderOffers()};l.append(i);d.append(l)
+  let l=node('label',txt),i=node('input');i.type='number';i.min='0';i.step='any';i.value=o[key]??'';i.onchange=()=>{o.expanded=true;o[key]=i.value!==''&&+i.value>=0?+i.value:null;renderOffers()};l.append(i);d.append(l)
  }
  function pick(key,options){
-  let i=node('select');for(let [k,v] of options)i.add(new Option(v,k));i.value=o[key]||'';i.onchange=()=>{o[key]=i.value;renderOffers()};d.append(i)
+  let i=node('select');for(let [k,v] of options)i.add(new Option(v,k));i.value=o[key]||'';i.onchange=()=>{o.expanded=true;o[key]=i.value;renderOffers()};d.append(i)
  }
  if(o.miles)num('km','Kilometer')
- if(o.kvb)num('min','Minuten')
+ if(['Fahrrad','E-Scooter','Moped','Carsharing'].includes(o.kind)){num('min','Minuten');num('unlock','Startgebühr €');num('rate','€ pro Minute')}
  num('raw','Preis vor Rabatt (€)')
  if(o.db)pick('fare',[['','Kein Rabatt'],['flex','DB Flexpreis Inland'],['spar','DB (Super) Sparpreis Inland']])
  if(!o.feed)pick('manual',[['','Plätze unbekannt'],['yes','Verfügbar (geprüft)'],['no','Ausgebucht (geprüft)']])
- let l=node('label',' Ticket deckt ganze Fahrt ab'),i=node('input');i.type='checkbox';i.checked=!!o.covered;i.onchange=()=>{o.covered=i.checked;renderOffers()};l.prepend(i);d.append(l)
+ let l=node('label',' Ticket deckt ganze Fahrt ab'),i=node('input');i.type='checkbox';i.checked=!!o.covered;i.onchange=()=>{o.expanded=true;o.covered=i.checked;renderOffers()};l.prepend(i);d.append(l)
  d.ontoggle=()=>{if(d.isConnected)o.expanded=d.open};d.open=!!o.expanded;box.append(d)
 }
 function renderOffers(){
@@ -374,6 +376,7 @@ function renderOffers(){
  for(const o of list){
   let box=node('div','','offer'),[p,note]=price(o),av=o.feed||o.manual
   box.append(node('b',o.title),node('small',o.text),node('div',p==null?'Preis offen':(note.startsWith('ab')?'ab ':'')+money(p),'amount'),node('small',note+' · '+(av?(av==='yes'?'Verfügbar':'Nicht verfügbar')+(o.manual?' (eigene Angabe)':''):'Verfügbarkeit unbekannt')))
+  if(o.miles)link(box,'Preise','https://support.miles-mobility.com/hc/de/articles/4416997722386-Abrechnung-nach-Kilometern-Fahrten-im-Standardtarif')
   if(o.link)link(box,o.action||'Anbieter',o.link)
   if(o.extra)link(box,o.extra[0],o.extra[1])
   if(o.point){
@@ -411,7 +414,7 @@ $('plan').onclick=async()=>{
  for(let it of data.itineraries||[]){
  let legs=it.legs.filter(l=>!['WALK','BIKE'].includes(l.mode)),names=legs.map(l=>[l.displayName||l.routeShortName||l.mode,l.agencyName].filter(Boolean).join(' ')).join(' → ')
  if(!legs.length||legs.some(l=>l.cancelled)||k.startsWith('Flix')&&!/flix|\bFLX/i.test(names))continue
- let near=legs.every(l=>localModes.includes(l.mode)&&l.from.tz==='Europe/Berlin'&&l.to.tz==='Europe/Berlin')&&!/flix|\b(IC|EC|ICE|FLX)\s*\d*\b|DB Fernverkehr|Airport Express|Fernbus/i.test(names)
+ let near=legs.every(l=>localModes.includes(l.mode)&&[l.from,l.to].every(p=>p.tz==='Europe/Berlin'||/^de[-_:]/i.test(p.stopId||'')))&&!/flix|\b(IC|EC|ICE|FLX)\s*\d*\b|DB Fernverkehr|Airport Express|Fernbus/i.test(names)
  let fares=[...new Set((it.fareTransfers||[]).flatMap(f=>[f.transferProducts,f.effectiveFareLegProducts].flat(Infinity)).filter(p=>p?.currency==='EUR').map(p=>p.name+' '+money(p.amount)))]
  offers.push({title:hm(it.startTime)+' → '+hm(it.endTime)+' · '+Math.ceil(it.duration/60)+' min',duration:it.duration,text:names+' · '+it.transfers+' Umstiege · '+legs.map(l=>l.from.name+' → '+l.to.name).join(' / ')+(fares.length?' · Tarifbausteine: '+fares.slice(0,4).join(', '):''),near,db:/Deutsche Bahn|DB Fernverkehr|\bICE\b/.test(names),link:/flix/i.test(names)?'https://www.flixbus.de/':'https://www.bahn.de/'})
  }
