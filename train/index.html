@@ -9,13 +9,29 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 @media(max-width:820px){main{display:flex;flex-direction:column;height:auto}article{order:-1;height:38dvh}header{padding:10px}header b{font-size:17px}time{font-size:15px}#rows{min-height:180px;max-height:65vh;flex:auto}nav{padding:9px 10px 0;gap:6px}h1{font-size:19px}.overlay{top:6px;right:6px;padding:6px}.row,.labels{padding:10px;grid-template-columns:53px 57px 1fr 35px}footer{font-size:11px}}
 #locate{position:absolute;z-index:510;bottom:22px;left:12px;background:var(--mint);color:#082130;font-weight:700;box-shadow:0 2px 9px #0003}#locate:disabled{opacity:.75}#notice:not(:empty){margin:3px 16px;color:var(--mint);font-size:13px}.leaflet-tooltip{max-width:175px;white-space:normal;text-align:center}@media(max-width:820px){article{min-height:290px}}
 #country{position:absolute;z-index:510;bottom:22px;right:12px;background:#102641;color:white}#mapHint{max-width:215px}#hits:not(:empty){padding:6px 12px;flex-shrink:0}#hits button:hover small{color:#082130}nav form{min-width:100%;flex-basis:100%}#q{font-size:16px}@media(max-height:650px){#hits{max-height:24vh}}@media(max-width:400px){#country,#locate{font-size:13px}} 
-</style>
-<header><b><em>◉ DE</em> / Bahnradar</b><time id="clock"></time><button id="refresh" title="Aktualisieren">↻</button></header>
-<main><section><nav><form id="form"><input id="q" autocomplete="off" placeholder="Ort oder Station in Deutschland …" aria-label="Station suchen"></form><button id="home">Holweide</button><button id="hbf">Köln Hbf</button></nav>
-<div id="hits"></div><h1 id="title">Köln Holweide S-Bahn</h1><div id="notice" role="status"></div><div id="status" role="status">Lade Fahrplan …</div>
-<nav><button id="dep" class="on">Abfahrt</button><button id="arr">Ankunft</button><select id="line" aria-label="Linie"><option value="">Alle Linien</option></select></nav>
+#travel{overflow:auto;min-height:0;padding:10px 15px 40px;flex:1}#travel small{display:block;line-height:1.55;margin:6px 0}#travel input,#travel select,#travel button,#install,#switch{font-size:14px;padding:9px;min-width:0}#tabs,.pair{display:flex;gap:6px;margin:8px 0;align-items:center}#tabs button,.pair>*{flex:1;min-width:0;width:0}#tabs button{padding:9px 3px}#travel summary,#msg{color:var(--mint);cursor:pointer;padding:9px 0}#travel label{display:block;margin:6px 0}#travel input[type=checkbox]{width:auto}#travel .offer{background:#122c49;border-radius:12px;padding:13px;margin:10px 0;overflow-wrap:anywhere}#travel a{color:var(--mint);display:inline-block;margin:5px 12px 4px 0;font-size:14px}#suggest button{width:100%;text-align:left}#suggest{max-height:160px;overflow:auto}#switch{margin-left:auto}#travel .amount{font-weight:bold;font-size:18px;color:var(--mint)}#travel .manual input{width:110px;margin:4px}#travel .manual select{max-width:100%}#travel .manual small{color:#ffd693}#install{background:#68efd0;color:#08172d}#offmsg{background:#ffd693;color:#071526;padding:10px}body.offline #rows,body.offline .train,body.offline #items,body.offline #status{display:none}#board{display:flex;min-height:0;flex:1;flex-direction:column}#board[hidden]{display:none}#board nav{padding-top:6px;gap:4px}#board nav>*{padding:7px 5px;font-size:13px;max-width:38%}#board #line{flex:1;min-width:72px}#board .labels{flex-shrink:0}section>nav{padding-top:8px}#travel #when{flex:2}#travel #to{font-size:16px}@media(max-width:820px){#travel{overflow:visible}#board{flex:auto}#install{font-size:12px}header b{font-size:14px}time{font-size:12px}header{gap:6px}#tabs button{font-size:13px}}@media(display-mode:standalone){#install{display:none}}</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./rail-192.png"><meta name="theme-color" content="#08172d"><meta name="apple-mobile-web-app-capable" content="yes">
+<header><b><em>◉ DE</em> / Bahnradar</b><button id="install">Installieren</button><time id="clock"></time><button id="refresh" title="Aktualisieren">↻</button></header>
+<div id="offmsg" hidden>Offline · Keine aktuellen Daten</div><main><section><nav><form id="form"><input id="q" autocomplete="off" placeholder="Ort oder Station in Deutschland …" aria-label="Station suchen"></form><button id="home">Holweide</button><button id="hbf">Köln Hbf</button><button id="switch" class="on">Reiseplaner</button></nav>
+<div id="hits"></div><div id="travel" hidden>
+<div id="tabs"><button data-page="route">Verbindungen</button><button data-page="share">Sharing</button><button data-page="market">Anbieter</button></div>
+<small id="origin"></small>
+<details id="passes"><summary>Meine Tickets & Rabatte</summary>
+<label>Nahverkehr <select id="abo"><option value="">Kein Abo</option><option>Deutschlandticket</option><option>Deutschlandsemesterticket</option></select></label>
+<label>DB <select id="bc"><option value="0">Keine BahnCard</option><option value="25">BahnCard 25</option><option value="50">BahnCard 50</option></select></label>
+<label><input id="kvb" type="checkbox"> KVB-Rad · 30 Freiminuten aktiviert</label>
+<small>Nur gültige Tickets auswählen. Nahverkehr 2. Klasse im Geltungsbereich, ohne Zuschläge. Ausnahmen prüfen. Einstellungen nur auf diesem Gerät.</small></details>
+<div class="pair"><select id="kind" aria-label="Verkehrsmittel"></select><select id="avail" aria-label="Verfügbarkeit"><option value="">Jede Verfügbarkeit</option><option value="yes">Nur verfügbar</option><option value="no">Nicht verfügbar</option><option value="unknown">Unbekannt</option></select></div>
+<div class="pair"><input id="budget" type="number" min="0" placeholder="Max. €" aria-label="Maximalpreis"><select id="order" aria-label="Sortierung"><option value="">Standard</option><option value="price">Preis ↑</option><option value="time">Dauer ↑</option></select></div>
+<div id="route">
+<input id="to" placeholder="Zielbahnhof oder Haltestelle" autocomplete="off"><div id="suggest"></div>
+<div class="pair"><input type="datetime-local" id="when" aria-label="Abfahrt in Deutschland"><button class="on" id="plan">Suchen</button></div>
+<small>Start über die Karte oder die Suche oben ändern. Zeiten in Deutschland. Plätze ohne Buchungsdaten bleiben unbekannt.</small></div>
+<div id="share" hidden><div class="pair"><select id="radius"><option value="500">500 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select><button id="rent" class="on">Umkreis laden</button></div><small>Aktueller Bestand um die Startstation, soweit gemeldet. Keine Reservierung.</small></div>
+<div id="market" hidden><div class="pair"><select id="airport" aria-label="Flughafen"></select><input id="iata" maxlength="3" placeholder="Ziel (IATA)"></div><input type="date" id="day" aria-label="Flugdatum"><small>Flugtafeln und Buchung beim Anbieter. Preise und Plätze können unten manuell verglichen werden.</small></div>
+<div id="msg" role="status"></div><div id="items"></div></div><div id="board"><h1 id="title">Köln Holweide S-Bahn</h1><div id="notice" role="status"></div><div id="status" role="status">Lade Fahrplan …</div>
+<nav><button id="dep" class="on">Abfahrt</button><button id="arr">Ankunft</button><select id="boardKind" aria-label="Verkehr"><option value="">Alle</option><option value="rail">Schiene</option><option value="bus">Bus</option><option value="flix">Flix</option><option value="other">Flug / Fähre</option></select><select id="line" aria-label="Linie"><option value="">Alle Linien</option></select></nav>
 <div class="labels"><span>Zeit</span><span>Linie</span><span id="dir">Richtung</span><span>Gleis</span></div>
-<div hidden id="detail"></div><div id="rows"></div></section>
+<div hidden id="detail"></div><div id="rows"></div></div></section>
 <article><button id="country">Deutschland</button><button id="locate">◎ Mein Standort</button><div id="map"></div><div class="overlay"><div class="flex"><button id="local">Station</button><button id="all">Alle Züge</button><button id="city">Köln</button></div><small id="mapHint" role="status"></small><small id="count"></small><small>Zugpositionen geschätzt · kein GPS</small></div></article></main>
 <footer>Nächste 30 Min. · Nur Fahrten mit Halt · Linien verbinden Halte schematisch · <a id="db" href="https://db.info/">DB Info</a><a href="https://www.kvb.koeln/qr/haltestellen/">KVB</a><a href="https://transitous.org/sources/">Transitous & Datenquellen</a><a href="/">Ali Soleimani</a><a href="https://github.com/alisoleimani71/alisoleimani71.github.io/tree/main/train">Code</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -24,17 +40,17 @@ const $=id=>document.getElementById(id),fmt=new Intl.DateTimeFormat('de-DE',{tim
 const map=L.map('map',{preferCanvas:true}).setView(xy(home),12)
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
 const group=()=>L.layerGroup().addTo(map),dots=group(),paths=group(),cars=group(),pin=L.circleMarker(xy(home),{radius:10,color:'#08172d',fillColor:'#63ffca',fillOpacity:1,weight:4}).addTo(map)
-const modes='TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,RAIL,METRO'
+const modes='TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,RAIL,METRO,BUS,COACH,FERRY,AIRPLANE'
 let stations=[home,central],station=home,events=[],arrival=false,focusId='',seq=0,last=0,markers=[],busy=false
 function node(tag,txt,c){let e=document.createElement(tag);e.textContent=txt||'';if(c)e.className=c;return e}
 async function api(path,params){
- let r=await fetch('https://api.transitous.org/api/'+(path==='geocode'?'v1/':'v6/')+path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(18000)})
+ let r=await fetch('https://api.transitous.org/api/'+(['geocode','rentals'].includes(path)?'v1/':'v6/')+path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(18000)})
  if(!r.ok)throw Error(r.status);return r.json()
 }
 function choose(s){
  searchId++;clearTimeout(searchTimer)
  clearLocation()
- station=s;$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
+ station=s;$('boardKind').value='';resetTravel();$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
  $('db').href='https://db.info/'+(/Holweide S-Bahn/.test(s.name)?'koeln-holweide/abfahrt':/Köln Hbf/.test(s.name)?'koeln-hbf/abfahrt':'')
  pin.setLatLng(xy(s));map.setView(xy(s),12,{animate:false});events=[];last=0;focusId='';$('line').value='';draw();loadBoard()
 }
@@ -129,7 +145,7 @@ function at(e){return Date.parse(e.place[e.in?'arrival':'departure']||e.place[e.
 function off(e){return e.cancelled||e.tripCancelled||e.place.cancelled}
 async function loadBoard(){
  let id=++seq;busy=true;$('status').textContent='Lade Fahrplan …'
- let p={center:xy(station).join(','),radius:station.stopId?40:160,...(station.stopId?{stopId:station.stopId}:{})}
+ let p={center:xy(station).join(','),radius:station.stopId?0:160,...(station.stopId?{stopId:station.stopId}:{})}
  let res=await Promise.allSettled([false,true].map(async inbound=>{
  let data=await api('stoptimes',{...p,arriveBy:inbound,direction:'LATER',mode:modes,window:1800,fetchStops:true,withAlerts:false})
  return data.stopTimes.map(e=>({...e,in:inbound}))
@@ -149,6 +165,8 @@ async function loadBoard(){
 function services(){
  let trips=new Map()
  for(let e of events){
+ const filter=$('boardKind').value
+ if(filter==='flix'?!/flix|\bFLX/i.test([label(e),e.agencyName].join(' ')):filter&&filter!==(['BUS','COACH'].includes(e.mode)?'bus':['AIRPLANE','FERRY'].includes(e.mode)?'other':'rail'))continue
  if($('line').value&&label(e)!=$('line').value)continue
  let t=trips.get(e.tripId)||{e,pre:[],post:[]}
  if(e.in)t.pre=e.previousStops||[];else t.post=e.nextStops||[]
@@ -216,7 +234,7 @@ function tick(){
 $('all').onclick=()=>{select('');map.fitBounds([xy(station),...cars.getLayers().map(m=>m.getLatLng())],{padding:[46,60],maxZoom:12})}
 $('local').onclick=()=>{select('');map.setView(xy(station),13)}
 $('city').onclick=()=>{select('');map.setView([50.944,6.965],11)}
-$('dep').onclick=()=>{arrival=false;select('')};$('arr').onclick=()=>{arrival=true;select('')};$('line').onchange=()=>select('')
+$('dep').onclick=()=>{arrival=false;select('')};$('arr').onclick=()=>{arrival=true;select('')};$('boardKind').onchange=()=>{$('line').value='';select('')};$('line').onchange=()=>select('')
 $('refresh').onclick=()=>{viewport();if(!busy)loadBoard()}
 setInterval(tick,5000);setInterval(()=>{if(!document.hidden&&!busy)loadBoard()},90000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&Date.now()-last>90000)loadBoard()})
@@ -268,5 +286,175 @@ locate.onclick=()=>{
  },failed,{enableHighAccuracy:true,timeout:14000,maximumAge:0})
  }catch{failed({})}
 }
+let promptInstall
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e})
+$('install').onclick=async()=>{
+ if(promptInstall){let p=promptInstall;promptInstall=null;await p.prompt();return}
+ alert('iPhone/iPad: In Safari teilen → Zum Home-Bildschirm.\nAndroid: Chrome-Menü → App installieren oder Zum Startbildschirm.\nComputer: In Chrome oder Edge über das Menü installieren, falls verfügbar.')
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+function network(){document.body.classList.toggle('offline',!navigator.onLine);$('offmsg').hidden=navigator.onLine}
+window.addEventListener('offline',network);window.addEventListener('online',()=>{network();resetTravel();viewport();loadBoard()});network()
+let page='route',offers=[],destStop,job=0,suggestId=0,timer,info=''
+const groups={route:['Nahverkehr','Bahn','Bus','Fernbus','FlixTrain','FlixBus','Fähre','Flug'],share:['Fahrrad','E-Scooter','Carsharing','Moped','Sonstige'],market:['Flug','FlixTrain','FlixBus','Fernbus','Bahn','Fahrrad','E-Scooter','Carsharing','Mietwagen','Mitfahrt','Taxi']}
+const localModes=['SUBURBAN','TRAM','SUBWAY','METRO','BUS','REGIONAL_FAST_RAIL','REGIONAL_RAIL']
+const profiles={Nahverkehr:localModes.join(','),Bahn:modes.split(',').filter(x=>/RAIL|LONG_DISTANCE|SUBURBAN/.test(x)).join(','),Bus:'BUS',Fernbus:'COACH',FlixBus:'COACH,BUS',FlixTrain:'LONG_DISTANCE,RAIL',Fähre:'FERRY',Flug:'AIRPLANE'}
+const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n)
+const dateDE=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d).replace(' ','T')
+function isoDE(v){
+ let base=Date.parse(v+'Z'),t=base
+ for(let i=0;i<2;i++)t+=base-Date.parse(dateDE(t)+'Z')
+ if(dateDE(t)!==v)throw Error('Zeit')
+ return new Date(t).toISOString()
+}
+$('when').value=dateDE(Date.now()+300000);$('day').value=$('when').value.slice(0,10)
+const vehicles=group()
+function resetTravel(){
+ job++;vehicles.clearLayers();offers=[];info='';$('origin').textContent='Start · '+station.name
+ if(!$('travel').hidden){if(page==='market')market();else renderOffers()}
+}
+function changePage(p){
+ page=p
+ for(const b of $('tabs').children){b.classList.toggle('on',b.dataset.page===p);$(b.dataset.page).hidden=b.dataset.page!==p}
+ $('kind').replaceChildren(new Option('Alle Verkehrsmittel',''),...groups[p].map(x=>new Option(x,x)))
+ $('avail').value='';$('budget').value='';$('order').value='';resetTravel()
+ if(p==='share')rentals()
+}
+for(const b of $('tabs').children)b.onclick=()=>changePage(b.dataset.page)
+$('switch').onclick=()=>{
+ let open=$('travel').hidden
+ $('travel').hidden=!open;$('board').hidden=open;$('switch').textContent=open?'← Tafel':'Reiseplaner'
+ if(open){map.removeLayer(cars);map.removeLayer(paths);changePage(page)}
+ else{vehicles.clearLayers();job++;cars.addTo(map);paths.addTo(map);draw()}
+}
+for(let id of ['abo','bc','kvb']){
+ let el=$(id),key='bahnradar-'+id,prop=id==='kvb'?'checked':'value'
+ try{const saved=localStorage.getItem(key);if(saved!==null)el[prop]=JSON.parse(saved)}catch{}
+ el.onchange=()=>{try{localStorage.setItem(key,JSON.stringify(el[prop]))}catch{}renderOffers()}
+}
+function link(box,title,url){
+ if(!url)return
+ try{let u=new URL(url);if(u.protocol!=='https:')return;let a=node('a',title+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';box.append(a)}catch{}
+}
+function price(o){
+ if(o.covered)return [0,'Vorhandenes Ticket · selbst bestätigt']
+ if(o.near&&$('abo').value)return [0,'Voraussichtlich inklusive · '+$('abo').value+' · Gültigkeit prüfen']
+ if(o.kvb&&$('kvb').checked&&o.min>0&&o.min<=1440)return [Math.min(9,Math.ceil(o.min/30)-1),'KVB-Rad · aktivierter Vorteil, ohne Zusatzkosten für Sonderzonen']
+ if(o.miles&&o.km>0&&o.raw==null)return [1+.79*o.km,'ab · Standard-Pkw, ohne Parken und Zuschläge']
+ if(o.raw!=null){
+ let pct=o.db&&o.fare?Math.min(+$('bc').value,o.fare==='flex'?50:25):0
+ return [o.raw*(1-pct/100),pct?'Eigene Angabe · −'+pct+' % BahnCard':'Eigene Preisangabe']
+ }
+ return [null,'Preis beim Anbieter']
+}
+function edit(box,o){
+ let d=node('details','','manual');d.append(node('summary','Preis & Verfügbarkeit ergänzen'))
+ function num(key,txt){
+  let l=node('label',txt),i=node('input');i.type='number';i.min='0';i.step='any';i.value=o[key]??'';i.onchange=()=>{o[key]=i.value!==''&&+i.value>=0?+i.value:null;renderOffers()};l.append(i);d.append(l)
+ }
+ function pick(key,options){
+  let i=node('select');for(let [k,v] of options)i.add(new Option(v,k));i.value=o[key]||'';i.onchange=()=>{o[key]=i.value;renderOffers()};d.append(i)
+ }
+ if(o.miles)num('km','Kilometer')
+ if(o.kvb)num('min','Minuten')
+ num('raw','Preis vor Rabatt (€)')
+ if(o.db)pick('fare',[['','Kein Rabatt'],['flex','DB Flexpreis Inland'],['spar','DB (Super) Sparpreis Inland']])
+ if(!o.feed)pick('manual',[['','Plätze unbekannt'],['yes','Verfügbar (geprüft)'],['no','Ausgebucht (geprüft)']])
+ let l=node('label',' Ticket deckt ganze Fahrt ab'),i=node('input');i.type='checkbox';i.checked=!!o.covered;i.onchange=()=>{o.covered=i.checked;renderOffers()};l.prepend(i);d.append(l)
+ d.ontoggle=()=>{if(d.isConnected)o.expanded=d.open};d.open=!!o.expanded;box.append(d)
+}
+function renderOffers(){
+ vehicles.clearLayers();let root=$('items');root.replaceChildren()
+ const cap=$('budget').value,k=$('kind').value,a=$('avail').value,sort=$('order').value
+ let list=offers.filter(o=>{
+  let p=price(o)[0];return (!k||page==='route'||o.kind===k)&&(!a||a===(o.feed||o.manual||'unknown'))&&(cap===''||p!=null&&p<=+cap)
+ })
+ if(sort)list.sort((a,b)=>{let v=o=>(sort==='price'?price(o)[0]:o.duration)??Infinity;return v(a)-v(b)})
+ $('msg').textContent=info+(offers.length?' · '+list.length+' Treffer':'')+(a==='yes'?' · Nur gemeldet oder selbst bestätigt':'')
+ for(const o of list){
+  let box=node('div','','offer'),[p,note]=price(o),av=o.feed||o.manual
+  box.append(node('b',o.title),node('small',o.text),node('div',p==null?'Preis offen':(note.startsWith('ab')?'ab ':'')+money(p),'amount'),node('small',note+' · '+(av?(av==='yes'?'Verfügbar':'Nicht verfügbar')+(o.manual?' (eigene Angabe)':''):'Verfügbarkeit unbekannt')))
+  if(o.link)link(box,o.action||'Anbieter',o.link)
+  if(o.extra)link(box,o.extra[0],o.extra[1])
+  if(o.point){
+   let m=L.circleMarker(o.point,{radius:8,color:'white',fillColor:av==='no'?'#747986':'#008266',fillOpacity:1,weight:2}).addTo(vehicles).bindTooltip(node('b',o.title))
+   let b=node('button','Karte');b.onclick=()=>{map.setView(o.point,17);m.openTooltip();$('map').scrollIntoView({block:'nearest'})};box.append(b)
+   m.on('click',()=>box.scrollIntoView({block:'center'}))
+  }
+  edit(box,o);root.append(box)
+ }
+}
+for(let id of ['budget','avail','order'])$(id).oninput=renderOffers
+$('kind').onchange=()=>{if(page==='route')resetTravel();else renderOffers()}
+$('to').oninput=()=>{
+ let id=++suggestId,t=$('to').value.trim(),out=$('suggest');destStop=null;out.replaceChildren();resetTravel();clearTimeout(timer)
+ if(t.length<2)return
+ timer=setTimeout(async()=>{
+ try{
+ let r=await api('geocode',{text:t,type:'STOP',language:'de',min:'47.24,5.84',max:'55.12,15.07'})
+ if(id!==suggestId)return
+ for(const s of r.filter(x=>x.id&&(!x.country||x.country.toUpperCase()==='DE')).slice(0,8)){
+ let b=node('button',s.name+' · '+(s.areas?.[0]?.name||''));b.onclick=()=>{destStop=s;$('to').value=s.name;out.replaceChildren()};out.append(b)
+ }
+ if(!out.children.length)out.textContent='Kein Ziel gefunden'
+ }catch{if(id===suggestId)out.textContent='Suche fehlgeschlagen'}
+ },450)
+}
+$('when').onchange=resetTravel
+$('plan').onclick=async()=>{
+ resetTravel();let id=job,k=$('kind').value
+ if(!destStop||!$('when').value){$('msg').textContent='Bitte Ziel aus der Liste und Abfahrt wählen.';return}
+ $('msg').textContent='Suche Verbindungen …'
+ try{
+ let data=await api('plan',{fromPlace:station.stopId||xy(station).join(','),toPlace:destStop.id,time:isoDE($('when').value),transitModes:profiles[k]||'TRANSIT',numItineraries:5,withFares:true})
+ if(id!==job)return
+ for(let it of data.itineraries||[]){
+ let legs=it.legs.filter(l=>!['WALK','BIKE'].includes(l.mode)),names=legs.map(l=>[l.displayName||l.routeShortName||l.mode,l.agencyName].filter(Boolean).join(' ')).join(' → ')
+ if(!legs.length||legs.some(l=>l.cancelled)||k.startsWith('Flix')&&!/flix|\bFLX/i.test(names))continue
+ let near=legs.every(l=>localModes.includes(l.mode)&&l.from.tz==='Europe/Berlin'&&l.to.tz==='Europe/Berlin')&&!/flix|\b(IC|EC|ICE|FLX)\s*\d*\b|DB Fernverkehr|Airport Express|Fernbus/i.test(names)
+ let fares=[...new Set((it.fareTransfers||[]).flatMap(f=>[f.transferProducts,f.effectiveFareLegProducts].flat(Infinity)).filter(p=>p?.currency==='EUR').map(p=>p.name+' '+money(p.amount)))]
+ offers.push({title:hm(it.startTime)+' → '+hm(it.endTime)+' · '+Math.ceil(it.duration/60)+' min',duration:it.duration,text:names+' · '+it.transfers+' Umstiege · '+legs.map(l=>l.from.name+' → '+l.to.name).join(' / ')+(fares.length?' · Tarifbausteine: '+fares.slice(0,4).join(', '):''),near,db:/Deutsche Bahn|DB Fernverkehr|\bICE\b/.test(names),link:/flix/i.test(names)?'https://www.flixbus.de/':'https://www.bahn.de/'})
+ }
+ info=offers.length?'Ab '+dateDE(offers[0].duration?data.itineraries[0].startTime:Date.now()).slice(0,10):'Keine passende Verbindung in den Fahrplandaten. Anbieter prüfen.'
+ }catch{if(id!==job)return;info='Keine Routendaten. Datum oder Station prüfen.'}
+ renderOffers()
+}
+async function rentals(){
+ resetTravel();let id=job,r=+$('radius').value; $('msg').textContent='Suche Fahrzeuge …'
+ try{
+ let data=await api('rentals',{point:xy(station).join(','),radius:r,withZones:false})
+ if(id!==job)return
+ let providers=new Map(data.providers.map(p=>[p.id,p]))
+ let stationsWithData=new Set(data.stations.map(s=>s.providerId+'|'+s.id))
+ for(let v of [...data.stations,...data.vehicles]){
+ let p=providers.get(v.providerId),d=map.distance(xy(station),xy(v)),dock=v.numVehiclesAvailable!=null
+ if(d>r||(!dock&&v.stationId&&stationsWithData.has(v.providerId+'|'+v.stationId)))continue
+ let type=v.formFactor||v.formFactors?.[0]||p?.formFactors?.[0]||'',kind=/BICYCLE/.test(type)?'Fahrrad':type.includes('SCOOTER')?'E-Scooter':type==='CAR'?'Carsharing':type==='MOPED'?'Moped':'Sonstige'
+ if(dock&&v.formFactors?.length>1)kind='Sonstige'
+ let name=p?.name||v.providerId
+ offers.push({kind,title:kind+' · '+name,point:xy(v),dist:d,text:Math.round(d)+' m · '+(dock?v.name+' · '+v.numVehiclesAvailable+' Fahrzeuge':v.propulsionType||''),feed:(dock?v.isRenting&&v.numVehiclesAvailable>0:!v.isDisabled&&!v.isReserved)?'yes':'no',link:v.rentalUriWeb||p?.purchaseUrl||p?.url,kvb:kind==='Fahrrad'&&/KVB/i.test(name),miles:kind==='Carsharing'&&/MILES/i.test(name)})
+ }
+ offers.sort((a,b)=>a.dist-b.dist);info=offers.length?'Abfrage '+hm(Date.now())+' · Luftlinie':'Keine Meldungen im Umkreis. Unter Anbieter prüfen.'
+ map.setView(xy(station),r<=500?15:r<=1000?14:13)
+ }catch{if(id!==job)return;info='Keine Sharing-Daten abrufbar. Unter Anbieter prüfen.'}
+ renderOffers()
+}
+$('rent').onclick=rentals;$('radius').onchange=rentals
+const airports={CGN:'www.koeln-bonn-airport.de/fluggaeste/fluege/abflug-ankunft.html',FRA:'www.frankfurt-airport.com/de/fluege-und-airlines/abfluege.html',BER:'ber.berlin-airport.de/de/fliegen/abfluege-ankuenfte.html',MUC:'www.munich-airport.de/abfliegen-89403'}
+for(let code of 'CGN FRA BER MUC DUS HAM STR DTM NUE HAJ LEJ BRE DRS FMM FKB HHN NRN PAD SCN FMO LBC ERF FUE FDH RLG GWT'.replace(' FUE','').split(' '))$('airport').add(new Option(code,code))
+function market(){
+ let a=$('airport').value,b=$('iata').value.trim().toUpperCase(),day=$('day').value
+ let airportUrl=airports[a]?'https://'+airports[a]:'https://www.flightradar24.com/data/airports/'+a.toLowerCase()+'/departures'
+ let results=/^[A-Z]{3}$/.test(b)&&day?'https://www.kayak.de/flights/'+a+'-'+b+'/'+day:'https://www.google.com/travel/flights'
+ offers=[{kind:'Flug',title:'Flugtafel · '+a,text:'Abflüge am Flughafen · Preis und Sitzplätze separat prüfen',link:airportUrl,action:'Flugplan',extra:['Flugpreise',results]}]
+ for(let [kind,title,site] of [
+ ['Bahn','Deutsche Bahn','www.bahn.de'],['FlixTrain','FlixTrain','www.flixtrain.de'],['FlixBus','FlixBus','www.flixbus.de'],['Fernbus','BlaBlaCar Bus','www.blablacar.de/bus'],['Fernbus','RegioJet','regiojet.de'],['Mitfahrt','BlaBlaCar','www.blablacar.de'],['Fahrrad','KVB-Rad','www.kvb.koeln/mobilitaet/kvbrad_frei.html'],['Fahrrad','nextbike','www.nextbike.de'],['Fahrrad','Call a Bike','www.callabike.de'],['E-Scooter','Lime','www.li.me'],['E-Scooter','Voi','www.voi.com'],['E-Scooter','Dott','ridedott.com'],['Carsharing','MILES','miles-mobility.com'],['Carsharing','cambio','www.cambio-carsharing.de'],['Carsharing','stadtmobil','www.stadtmobil.de'],['Mietwagen','Sixt','www.sixt.de'],['Mietwagen','Europcar','www.europcar.de'],['Mietwagen','Avis','www.avis.de'],['Taxi','FREENOW','www.free-now.com/de/'],['Taxi','Uber','www.uber.com/de/de/']]){
+ let miles=title==='MILES',kvb=title==='KVB-Rad'
+ offers.push({kind,title,text:kind+(miles?' · Pkw ab 1 € + 0,79 €/km. Kilometer unten eingeben.':kvb?' · Bei aktiviertem Vorteil Minuten eingeben.':''),link:'https://'+site,db:title==='Deutsche Bahn',kvb,miles})
+ }
+ info='Anbieterverzeichnis · keine lokale Bestandszusage';renderOffers()
+}
+for(let id of ['day','iata','airport'])$(id).onchange=market
+
 choose(home);viewport()
 </script></html>
