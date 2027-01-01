@@ -2,20 +2,21 @@
 <!-- SPDX-License-Identifier: 0BSD
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. -->
-<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Köln • Bahnradar</title>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Deutschland • Bahnradar</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08172d;color:white;font:15px system-ui,sans-serif;--mint:#68efd0}header,nav,footer,.flex{display:flex;align-items:center;gap:10px}header{padding:16px 3%;background:#102641}header b{font-size:21px;letter-spacing:-.7px}em{color:var(--mint);font-style:normal}time{margin-left:auto;font: bold 19px monospace}main{display:grid;grid-template-columns: minmax(390px,36%) 1fr;height:calc(100dvh - 112px)}section{min-height:0;display:flex;flex-direction:column}article{position:relative}#map{height:100%;background:#dae4ee}nav{padding:14px 16px 0;flex-wrap:wrap}input,button,select{font:inherit;border:0;border-radius:8px;padding:10px;background:#1d3858;color:white;cursor:pointer}input{width:100%;background:#fff;color:#08172d;cursor:text}form{flex:1;min-width:170px}button:hover,button.on{background:var(--mint);color:#082130}h1{font-size:23px;margin:12px 16px 4px}small,footer,a,#status,#count{color:#afc5dc;font-size:12px}#status,#count{margin:3px 16px}#rows{overflow:auto;flex:1}.row,.labels{display:grid;grid-template-columns:59px 69px 1fr 40px;align-items:center;gap:6px;padding:13px 15px;text-align:left;width:100%;border-radius:0;background:#102b54;border-bottom:1px solid #294567}.labels{background:none;color:#b8cce4;font-size:12px;padding-block:8px}.row:hover,.row.on{background:#204779;color:white;box-shadow:inset 4px 0 var(--mint)}.row span{overflow-wrap:anywhere}.row strong{font: bold 17px monospace}.row small{display:block;margin-top:3px}.late{color:#ffb581}.badge,.train{color:white;background:var(--c);padding:4px;text-align:center;border-radius:5px;font:bold 13px system-ui}.train{white-space:nowrap;width:max-content;border:2px solid white;box-shadow:0 2px 6px #0005;transform:translate(-50%,-100%)}.train:after{content:'';position:absolute;bottom:-7px;left:45%;border:4px solid transparent;border-top-color:white}.overlay{position:absolute;z-index:500;top:12px;right:12px;background:#08172df2;padding:10px;border-radius:12px;max-width:76%;box-shadow:0 3px 15px #0002}.overlay button{font-size:13px;padding:8px}.overlay small{display:block;margin-top:6px}#detail{max-height:23vh;overflow:auto;background:#143657;padding:10px 16px;font-size:13px}#detail div{padding:5px 0;border-bottom:1px solid #ffffff20}footer{min-height:46px;padding:8px 2%;flex-wrap:wrap}footer a{color:var(--mint)}#hits{max-height:32vh;overflow:auto}#hits button{display:block;width:100%;text-align:left;border-bottom:1px solid #08172d}
 @media(max-width:820px){main{display:flex;flex-direction:column;height:auto}article{order:-1;height:38dvh}header{padding:10px}header b{font-size:17px}time{font-size:15px}#rows{min-height:180px;max-height:65vh;flex:auto}nav{padding:9px 10px 0;gap:6px}h1{font-size:19px}.overlay{top:6px;right:6px;padding:6px}.row,.labels{padding:10px;grid-template-columns:53px 57px 1fr 35px}footer{font-size:11px}}
 #locate{position:absolute;z-index:510;bottom:22px;left:12px;background:var(--mint);color:#082130;font-weight:700;box-shadow:0 2px 9px #0003}#locate:disabled{opacity:.75}#notice:not(:empty){margin:3px 16px;color:var(--mint);font-size:13px}.leaflet-tooltip{max-width:175px;white-space:normal;text-align:center}@media(max-width:820px){article{min-height:290px}}
+#country{position:absolute;z-index:510;bottom:22px;right:12px;background:#102641;color:white}#mapHint{max-width:215px}#hits:not(:empty){padding:6px 12px;flex-shrink:0}#hits button:hover small{color:#082130}nav form{min-width:100%;flex-basis:100%}#q{font-size:16px}@media(max-height:650px){#hits{max-height:24vh}}@media(max-width:400px){#country,#locate{font-size:13px}} 
 </style>
-<header><b><em>◉ KÖLN</em> / Bahnradar</b><time id="clock"></time><button id="refresh" title="Aktualisieren">↻</button></header>
-<main><section><nav><form id="form"><input id="q" autocomplete="off" placeholder="Station in Köln suchen …" aria-label="Station suchen"></form><button id="home">Holweide</button><button id="hbf">Hbf</button></nav>
+<header><b><em>◉ DE</em> / Bahnradar</b><time id="clock"></time><button id="refresh" title="Aktualisieren">↻</button></header>
+<main><section><nav><form id="form"><input id="q" autocomplete="off" placeholder="Ort oder Station in Deutschland …" aria-label="Station suchen"></form><button id="home">Holweide</button><button id="hbf">Köln Hbf</button></nav>
 <div id="hits"></div><h1 id="title">Köln Holweide S-Bahn</h1><div id="notice" role="status"></div><div id="status" role="status">Lade Fahrplan …</div>
 <nav><button id="dep" class="on">Abfahrt</button><button id="arr">Ankunft</button><select id="line" aria-label="Linie"><option value="">Alle Linien</option></select></nav>
 <div class="labels"><span>Zeit</span><span>Linie</span><span id="dir">Richtung</span><span>Gleis</span></div>
 <div hidden id="detail"></div><div id="rows"></div></section>
-<article><button id="locate">◎ Mein Standort</button><div id="map"></div><div class="overlay"><div class="flex"><button id="local">Station</button><button id="all">Alle Züge</button><button id="city">Köln</button></div><small id="count"></small><small>Zugpositionen geschätzt · kein GPS</small></div></article></main>
+<article><button id="country">Deutschland</button><button id="locate">◎ Mein Standort</button><div id="map"></div><div class="overlay"><div class="flex"><button id="local">Station</button><button id="all">Alle Züge</button><button id="city">Köln</button></div><small id="mapHint" role="status"></small><small id="count"></small><small>Zugpositionen geschätzt · kein GPS</small></div></article></main>
 <footer>Nächste 30 Min. · Nur Fahrten mit Halt · Linien verbinden Halte schematisch · <a id="db" href="https://db.info/">DB Info</a><a href="https://www.kvb.koeln/qr/haltestellen/">KVB</a><a href="https://transitous.org/sources/">Transitous & Datenquellen</a><a href="/">Ali Soleimani</a><a href="https://github.com/alisoleimani71/alisoleimani71.github.io/tree/main/train">Code</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -27,46 +28,108 @@ const modes='TRAM,SUBWAY,SUBURBAN,REGIONAL_RAIL,REGIONAL_FAST_RAIL,HIGHSPEED_RAI
 let stations=[home,central],station=home,events=[],arrival=false,focusId='',seq=0,last=0,markers=[],busy=false
 function node(tag,txt,c){let e=document.createElement(tag);e.textContent=txt||'';if(c)e.className=c;return e}
 async function api(path,params){
- let r=await fetch('https://api.transitous.org/api/v6/'+path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(18000)})
+ let r=await fetch('https://api.transitous.org/api/'+(path==='geocode'?'v1/':'v6/')+path+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(18000)})
  if(!r.ok)throw Error(r.status);return r.json()
 }
 function choose(s){
+ searchId++;clearTimeout(searchTimer)
  clearLocation()
  station=s;$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
  $('db').href='https://db.info/'+(/Holweide S-Bahn/.test(s.name)?'koeln-holweide/abfahrt':/Köln Hbf/.test(s.name)?'koeln-hbf/abfahrt':'')
  pin.setLatLng(xy(s));map.setView(xy(s),12,{animate:false});events=[];last=0;focusId='';$('line').value='';draw();loadBoard()
 }
-let catalogReady=false,catalogTask
-async function catalogue(){
- try{
- let data=await api('map/stops',{min:'50.81,6.76',max:'51.095,7.19',grouped:true})
- stations=data.filter(p=>p.stopId&&p.modes?.some(m=>modes.split(',').includes(m))).sort((a,b)=>b.importance-a.importance)
- if(!stations.length)throw Error()
- dots.clearLayers()
- for(const s of stations){
- let urban=s.modes.every(m=>!m.includes('RAIL')&&m!='SUBURBAN')
- L.circleMarker(xy(s),{radius:urban?5:7,color:'white',weight:2,fillOpacity:1,fillColor:urban?'#37618a':'#09264c'}).addTo(dots).bindTooltip(node('b',s.name)).on('click',()=>choose(s))
- }
- catalogReady=true;$('q').placeholder='Station in Köln suchen …';pin.bringToFront();search()
- }catch{$('q').placeholder='Stationsliste fehlt · ↻'}
+const germany=L.latLngBounds([47.24,5.84],[55.12,15.07]), railModes=new Set(modes.split(','))
+const cache=new Map()
+let viewId=0,moveTimer,searchId=0,searchTimer
+const hint=$('mapHint')
+async function area(box){
+ const key=box.join('|')
+ if(cache.has(key))return cache.get(key)
+ let data=await api('map/stops',{min:box.slice(0,2).join(','),max:box.slice(2).join(','),grouped:true})
+ let list=data.filter(s=>s.stopId&&s.modes?.some(m=>railModes.has(m))&&germany.contains(xy(s)))
+ if(cache.size>=8)cache.delete(cache.keys().next().value)
+ cache.set(key,list);return list
 }
-const norm=v=>v.toLowerCase().replaceAll('oe','ö').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
-function search(){
- let q=norm($('q').value);$('hits').replaceChildren();if(!q)return
- for(let s of stations.filter(s=>norm(s.name).includes(q))){
- let b=node('button',s.name);b.onclick=()=>choose(s);$('hits').append(b)
+function viewport(){
+ const id=++viewId;clearTimeout(moveTimer)
+ const b=map.getBounds(),c=map.getCenter()
+ if(map.getZoom()<11||!germany.intersects(b)){
+  dots.clearLayers();stations=[]
+  hint.textContent='Für Stationen in Deutschland hineinzoomen';return
  }
- if(!$('hits').children.length)$('hits').textContent='Keine Station gefunden'
+ const box=[Math.max(b.getSouth(),c.lat-.19),Math.max(b.getWest(),c.lng-.31),Math.min(b.getNorth(),c.lat+.19),Math.min(b.getEast(),c.lng+.31)]
+ hint.textContent='Stationen werden geladen …'
+ moveTimer=setTimeout(async()=>{
+  try{
+   const list=await area(box.map(x=>+x.toFixed(5)))
+   if(id!==viewId)return
+   dots.clearLayers();stations=list
+   for(const s of list){
+    let urban=s.modes.every(m=>!m.includes('RAIL')&&m!='SUBURBAN')
+    L.circleMarker(xy(s),{radius:urban?5:7,color:'white',weight:2,fillOpacity:1,fillColor:urban?'#37618a':'#09264c'}).addTo(dots).bindTooltip(node('b',s.name)).on('click',()=>choose(s))
+   }
+   pin.bringToFront()
+   hint.textContent=list.length?list.length+' Stationen im Kartenbereich':'Keine Station in diesem Bereich'
+  }catch{if(id===viewId)hint.textContent='Stationsliste fehlt · ↻'}
+ },350)
 }
-$('q').oninput=search;$('form').onsubmit=e=>{e.preventDefault();$('hits').firstElementChild?.click()}
-$('home').onclick=()=>choose(home);$('hbf').onclick=()=>choose(stations.find(s=>/Köln Hbf$/.test(s.name))||central)
+map.on('moveend',viewport)
+const norm=v=>v.toLowerCase().replaceAll('oe','ö').replaceAll('ue','ü').replaceAll('ae','ä').replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
+function showHits(list){
+ const seen=new Set(),hits=$('hits');hits.replaceChildren()
+ for(const s of list){
+  const key=norm(s.name)+':'+s.lat.toFixed(3)+':'+s.lon.toFixed(3)
+  if(seen.has(key))continue
+  seen.add(key)
+  let b=node('button',s.name)
+  const place=s.areas?.map(a=>a.name).find(n=>n&&n!=='Deutschland'&&!s.name.includes(n))
+  if(place)b.append(node('small',' · '+place))
+  b.onclick=()=>choose(s);hits.append(b)
+  if(seen.size===15)break
+ }
+}
+async function search(submit=false){
+ const id=++searchId,q=$('q').value.trim(),hits=$('hits')
+ clearTimeout(searchTimer);hits.replaceChildren()
+ if(!q)return
+ const local=stations.filter(s=>norm(s.name).includes(norm(q))).sort((a,b)=>b.importance-a.importance)
+ showHits(local)
+ if(q.length<2){if(!local.length)hits.textContent='Mindestens zwei Zeichen eingeben';return}
+ if(!local.length)hits.textContent='Suche in Deutschland …'
+ async function lookup(){
+  try{
+   const results=await api('geocode',{text:q,language:'de',type:'STOP',mode:modes,min:'47.24,5.84',max:'55.12,15.07'})
+   if(id!==searchId)return
+   let national=results.filter(s=>s.id&&germany.contains(xy(s))&&(!s.country||s.country.toUpperCase()==='DE')&&(!s.modes?.length||s.modes.some(m=>railModes.has(m)))).map(s=>({...s,stopId:s.id}))
+   showHits([...national,...local])
+   if(!hits.children.length)hits.textContent='Keine Station gefunden. Ort ergänzen.'
+  }catch{if(id!==searchId)return;if(!local.length)hits.textContent='Suche nicht verfügbar. Bitte Karte nutzen.'}
+  if(submit&&id===searchId)hits.firstElementChild?.click()
+ }
+ if(submit)await lookup();else searchTimer=setTimeout(lookup,440)
+}
+$('q').oninput=()=>search();$('form').onsubmit=e=>{e.preventDefault();search(true)}
+$('home').onclick=()=>choose(home);$('hbf').onclick=()=>choose(central)
+$('country').onclick=()=>{clearLocation();select('');map.fitBounds(germany,{padding:[10,10]})}
+async function nearby(p,id){
+ // Round the search region to a grid. Exact device coordinates stay in memory.
+ const y=Math.round(p[0]*100)/100,x=Math.round(p[1]*100)/100
+ for(const r of [.04,.15,.32,.55]){
+  const w=r*1.8
+  const list=await area([y-r,x-w,y+r,x+w].map(n=>+n.toFixed(3)))
+  if(id!==requestId)return {}
+  const result=nearest(p,list)
+  if(result.dist<=(r-.006)*109000)return result
+ }
+ return {}
+}
 function label(e){return e.displayName||e.routeShortName||e.tripShortName||e.mode}
 function color(e){return e.mode=='SUBURBAN'?'#047455':/TRAM|SUBWAY|METRO/.test(e.mode)?'#9a4082':/LONG|HIGH/.test(e.mode)?'#c53144':'#1758ae'}
 function at(e){return Date.parse(e.place[e.in?'arrival':'departure']||e.place[e.in?'scheduledArrival':'scheduledDeparture'])}
 function off(e){return e.cancelled||e.tripCancelled||e.place.cancelled}
 async function loadBoard(){
  let id=++seq;busy=true;$('status').textContent='Lade Fahrplan …'
- let p=station.stopId?{stopId:station.stopId}:{center:xy(station).join(','),radius:160}
+ let p={center:xy(station).join(','),radius:station.stopId?40:160,...(station.stopId?{stopId:station.stopId}:{})}
  let res=await Promise.allSettled([false,true].map(async inbound=>{
  let data=await api('stoptimes',{...p,arriveBy:inbound,direction:'LATER',mode:modes,window:1800,fetchStops:true,withAlerts:false})
  return data.stopTimes.map(e=>({...e,in:inbound}))
@@ -74,7 +137,7 @@ async function loadBoard(){
  if(id!==seq)return
  busy=false
  if(res.every(x=>!x.value)){
- $('status').textContent='Abruf fehlgeschlagen · '+(last?'Stand '+hm(last):'Bitte ↻ oder DB / KVB nutzen');return
+ $('status').textContent='Abruf fehlgeschlagen · '+(last?'Stand '+hm(last):'Bitte ↻ oder DB Info nutzen');return
  }
  events=res.flatMap(x=>x.value||[]).filter(e=>Number.isFinite(at(e))).sort((a,b)=>at(a)-at(b));last=Date.now()
  $('status').textContent=(res.some(x=>!x.value)?'Unvollständig · ':'')+'Stand '+hm(last)+' · '+events.filter(e=>e.realTime).length+' Meldungen mit Echtzeitdaten · 30 Min.'
@@ -141,7 +204,7 @@ function draw(fit=false){
  tick()
 }
 function tick(){
- let now=Date.now();$('clock').textContent=hm(now)+' Köln'
+ let now=Date.now();$('clock').textContent=hm(now)+' Uhr'
  let n=0
  for(let {m,points} of markers){
  let pos=position(points,now)
@@ -154,7 +217,7 @@ $('all').onclick=()=>{select('');map.fitBounds([xy(station),...cars.getLayers().
 $('local').onclick=()=>{select('');map.setView(xy(station),13)}
 $('city').onclick=()=>{select('');map.setView([50.944,6.965],11)}
 $('dep').onclick=()=>{arrival=false;select('')};$('arr').onclick=()=>{arrival=true;select('')};$('line').onchange=()=>select('')
-$('refresh').onclick=()=>{if(!catalogReady)catalogTask=catalogue();if(!busy)loadBoard()}
+$('refresh').onclick=()=>{viewport();if(!busy)loadBoard()}
 setInterval(tick,5000);setInterval(()=>{if(!document.hidden&&!busy)loadBoard()},90000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&Date.now()-last>90000)loadBoard()})
 const locationLayer=group(),locate=$('locate'),notice=$('notice')
@@ -184,15 +247,15 @@ locate.onclick=()=>{
  navigator.geolocation.getCurrentPosition(async ({coords})=>{
   if(id!==requestId)return
   const p=[coords.latitude,coords.longitude]
-  if(!L.latLngBounds([50.81,6.76],[51.095,7.19]).contains(p)){
-   locate.disabled=false;notice.textContent='Außerhalb des Kölner Kartengebiets. Bitte Station wählen.';return
+  if(!germany.contains(p)){
+   locate.disabled=false;notice.textContent='Außerhalb des Kartengebiets Deutschland. Bitte Station wählen.';return
   }
   notice.textContent='Suche nächste Station …'
-  await catalogTask
+  let result
+  try{result=await nearby(p,id)}catch{if(id===requestId){locate.disabled=false;notice.textContent='Stationssuche fehlgeschlagen. Bitte erneut versuchen.'}return}
   if(id!==requestId)return
-  if(!catalogReady){locate.disabled=false;notice.textContent='Stationsliste fehlt. Bitte mit ↻ neu laden.';return}
-  const {best,dist}=nearest(p,stations)
-  if(!best){failed({});return}
+  const {best,dist}=result
+  if(!best){locate.disabled=false;notice.textContent='Keine Bahnstation in der Nähe gefunden.';return}
   arrival=false;choose(best)
   const target=xy(best)
   L.circle(p,{radius:Math.min(coords.accuracy,3000),color:'#1265df',weight:1,fillOpacity:.09,interactive:false}).addTo(locationLayer)
@@ -205,5 +268,5 @@ locate.onclick=()=>{
  },failed,{enableHighAccuracy:true,timeout:14000,maximumAge:0})
  }catch{failed({})}
 }
-catalogTask=catalogue();choose(home)
+choose(home);viewport()
 </script></html>
