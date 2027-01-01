@@ -33,8 +33,8 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 <small>Wähle Adressen, Stationen oder Kartenpunkte. Maximal zwei Zwischenstopps. Adressen werden zur Suche an Transitous gesendet; Standortkoordinaten erst bei der Routenabfrage. Verlauf auf diesem Gerät, wenn aktiviert; jederzeit löschbar. Preise aus Fahrplandaten, Abos und eigene Angaben werden unterschieden. Ohne Buchungsdaten bleibt die Verfügbarkeit unbekannt.</small></div>
 <div id="share" hidden><div class="pair"><select id="radius"><option value="500">500 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select><button id="rent" class="on">Umkreis laden</button></div><small>Aktueller Bestand um die Startstation, soweit gemeldet. Keine Reservierung.</small></div>
 <div id="market" hidden><div class="pair"><select id="airport" aria-label="Flughafen"></select><input id="iata" maxlength="3" placeholder="Ziel (IATA)"></div><input type="date" id="day" aria-label="Flugdatum"><small>Flugtafeln und Buchung beim Anbieter; Flugfahrpläne auch über Verbindungen / Flug, falls Daten vorhanden. Live-Preise und buchbare Plätze sind ohne Anbieter-API nicht verfügbar. Eigene Angaben können unten verglichen werden.</small></div>
-<div id="msg" role="status"></div><div id="items"></div></div><div id="board"><h1 id="title">Köln Holweide S-Bahn</h1><div id="notice" role="status"></div><div id="status" role="status">Lade Fahrplan …</div>
-<nav><button id="dep" class="on">Abfahrt</button><button id="arr">Ankunft</button><select id="boardKind" aria-label="Verkehr"><option value="">Alle</option><option value="rail">Schiene</option><option value="bus">Bus</option><option value="flix">Flix</option><option value="other">Flug / Fähre</option></select><select id="line" aria-label="Linie"><option value="">Alle Linien</option></select></nav>
+<div id="msg" role="status"></div><div id="items"></div></div><div id="board"><h1 id="title">Köln Holweide S-Bahn</h1><div id="notice" role="status"></div><div id="status" role="status">Lade Fahrplan …</div><small id="priority" role="status" style="margin:0 16px;color:var(--mint)"></small>
+<nav><button id="dep" class="on">Abfahrt</button><button id="arr">Ankunft</button><select id="boardKind" aria-label="Verkehr"><option value="auto" selected>Bahn zuerst</option><option value="">Alle</option><option value="rail">Schiene</option><option value="bus">Bus</option><option value="flix">Flix</option><option value="other">Flug / Fähre</option></select><select id="line" aria-label="Linie"><option value="">Alle Linien</option></select></nav>
 <button id="nearbyTrains" style="margin:6px 16px">Züge in Stationsnähe / mögliche Vorbeifahrten</button><small id="passStatus" style="margin:4px 16px"></small><div id="passRows" style="max-height:140px;overflow:auto"></div><div class="labels"><span>Zeit</span><span>Linie</span><span id="dir">Richtung</span><span>Gleis</span></div>
 <div hidden id="detail"></div><div id="rows"></div></div></section>
 <article><button id="country">Deutschland</button><button id="locate">◎ Mein Standort</button><div id="map"></div><div class="overlay"><div class="flex"><button id="local">Station</button><button id="all">Alle Züge</button><button id="city">Köln</button></div><div id="mapPickHint" class="map-prompt" role="status"></div><small id="mapHint" role="status"></small><small id="count"></small><small>Zugpositionen geschätzt · kein GPS</small></div></article></main>
@@ -55,7 +55,7 @@ async function api(path,params){
 function choose(s){
  searchId++;clearTimeout(searchTimer)
  clearLocation();clearPass()
- station=s;$('boardKind').value='';if(!routePoints.from||routePoints.from.fromStation)setRoutePoint('from',{...s,type:'STOP',id:s.stopId,fromStation:true},false);resetTravel();if(!$('travel').hidden&&page==='share')rentals();$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
+ station=s;$('boardKind').value='auto';if(!routePoints.from||routePoints.from.fromStation)setRoutePoint('from',{...s,type:'STOP',id:s.stopId,fromStation:true},false);resetTravel();if(!$('travel').hidden&&page==='share')rentals();$('q').value='';$('hits').replaceChildren();$('title').textContent=s.name
  $('db').href='https://db.info/'+(/Holweide S-Bahn/.test(s.name)?'koeln-holweide/abfahrt':/Köln Hbf/.test(s.name)?'koeln-hbf/abfahrt':'')
  pin.setLatLng(xy(s));map.setView(xy(s),12,{animate:false});events=[];last=0;focusId='';$('line').value='';draw();loadBoard()
 }
@@ -162,16 +162,25 @@ async function loadBoard(){
  }
  events=res.flatMap(x=>x.value||[]).filter(e=>Number.isFinite(at(e))).sort((a,b)=>at(a)-at(b));last=Date.now()
  $('status').textContent=(res.some(x=>!x.value)?'Unvollständig · ':'')+'Stand '+hm(last)+' · '+events.filter(e=>e.realTime).length+' Meldungen mit Echtzeitdaten · 30 Min.'
- let sel=$('line'),old=sel.value;sel.replaceChildren(new Option('Alle Linien',''))
- for(let l of [...new Set(events.map(label))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true})))sel.add(new Option(l,l))
- sel.value=old; if(sel.selectedIndex<0)sel.selectedIndex=0
  draw()
 }
+const isTrain=mode=>/^(?:RAIL|REGIONAL_RAIL|REGIONAL_FAST_RAIL|HIGHSPEED_RAIL|NIGHT_RAIL|SUBURBAN|LONG_DISTANCE)$/.test(mode)
+function boardMatch(e,filter,railOnly){
+ if(filter==='auto')return !railOnly||isTrain(e.mode)
+ if(filter==='flix')return /flix|\bFLX/i.test([label(e),e.agencyName].join(' '))
+ return !filter||filter===(['BUS','COACH'].includes(e.mode)?'bus':['AIRPLANE','FERRY'].includes(e.mode)?'other':'rail')
+}
 function services(){
- let trips=new Map()
- for(let e of events){
  const filter=$('boardKind').value
- if(filter==='flix'?!/flix|\bFLX/i.test([label(e),e.agencyName].join(' ')):filter&&filter!==(['BUS','COACH'].includes(e.mode)?'bus':['AIRPLANE','FERRY'].includes(e.mode)?'other':'rail'))continue
+ const railOnly=filter==='auto'&&events.some(e=>e.in===arrival&&isTrain(e.mode)&&!off(e))
+ $('priority').textContent=filter!=='auto'||!last?'':railOnly?'Bahn zuerst · nur Züge und S-Bahn':'Kein fahrender Zug in 30 Min. · alle Verkehrsmittel'
+ const eligible=events.filter(e=>boardMatch(e,filter,railOnly))
+ const sel=$('line'),old=sel.value,lines=[...new Set(eligible.map(label))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true}))
+ if(sel.length!==lines.length+1||lines.some((line,i)=>sel.options[i+1]?.value!==line)){
+ sel.replaceChildren(new Option('Alle Linien',''),...lines.map(line=>new Option(line,line)));sel.value=lines.includes(old)?old:''
+ }
+ let trips=new Map()
+ for(let e of eligible){
  if($('line').value&&label(e)!=$('line').value)continue
  let t=trips.get(e.tripId)||{e,pre:[],post:[]}
  if(e.in)t.pre=e.previousStops||[];else t.post=e.nextStops||[]
@@ -322,7 +331,7 @@ function resetTravel(){
 function changePage(p){
  page=p
  for(const b of $('tabs').children){b.classList.toggle('on',b.dataset.page===p);$(b.dataset.page).hidden=b.dataset.page!==p}
- $('kind').replaceChildren(new Option('Alle Verkehrsmittel',''),...groups[p].map(x=>new Option(x,x)))
+ $('kind').replaceChildren(...(p==='route'?[new Option('Bahn zuerst','Bahn zuerst')]:[]),new Option('Alle Verkehrsmittel',''),...groups[p].map(x=>new Option(x,x)))
  $('avail').value='';$('budget').value='';$('order').value='';resetTravel()
  if(p==='share')rentals()
 }
@@ -467,17 +476,32 @@ function renderRouteDetails(box,o){const s=o.stats,stats=node('div','','route-st
 }
 function pointValue(p,direct=false){return !direct&&p.type==='STOP'&&(p.id||p.stopId)?(p.id||p.stopId):xy(p).join(',')}
 function validatedVia(){const list=[];for(let i=1;i<=2;i++){if(!$('via'+i+'Box').hidden){const p=routePoints['via'+i];if(!p)throw Error('Zwischenstopp '+i+' aus Liste oder Karte wählen');let stay=Math.max(0,Math.min(180,Number($('stay'+i).value)||0));list.push({p,stay})}}return list}
-async function planSegment(a,b,time,kind,n=5,allowDirect=true){const d=directProfiles[kind];let p={fromPlace:pointValue(a,!!d),toPlace:pointValue(b,!!d),time,transitModes:d?'':profiles[kind]||'TRANSIT',directModes:d||'',numItineraries:n,withFares:true,detailedLegs:true,preTransitModes:'WALK',postTransitModes:'WALK'};if(rentalFactors[kind])p.directRentalFormFactors=rentalFactors[kind];let response=await api('plan',p);let rows=d?response.direct||[]:response.itineraries||[];if(!rows.length&&!d&&allowDirect&&mDistance(xy(a),xy(b))<2500&&!kind.startsWith('Flix')){let nearby=await api('plan',{...p,fromPlace:pointValue(a,true),toPlace:pointValue(b,true),transitModes:'',directModes:'WALK'});rows=nearby.direct||[]}return rows.filter(i=>i.legs?.length&&!i.legs.some(l=>l.cancelled)&&(!kind.startsWith('Flix')||i.legs.some(l=>/flix|\bFLX/i.test([l.displayName,l.agencyName].join(' '))))&&(!d||i.legs.some(l=>l.mode===d))) }
+async function planSegment(a,b,time,kind,n=5,allowDirect=true){const d=directProfiles[kind];let p={fromPlace:pointValue(a,!!d),toPlace:pointValue(b,!!d),time,transitModes:d?'':profiles[kind]||'TRANSIT',directModes:d||'',numItineraries:n,withFares:true,detailedLegs:true,preTransitModes:'WALK',postTransitModes:'WALK'};if(rentalFactors[kind])p.directRentalFormFactors=rentalFactors[kind];let response=await api('plan',p);let rows=d?response.direct||[]:response.itineraries||[];if(!rows.length&&!d&&allowDirect&&mDistance(xy(a),xy(b))<2500&&kind!=='Bahn'&&!kind.startsWith('Flix')){let nearby=await api('plan',{...p,fromPlace:pointValue(a,true),toPlace:pointValue(b,true),transitModes:'',directModes:'WALK'});rows=nearby.direct||[]}return rows.filter(i=>i.legs?.length&&!i.legs.some(l=>l.cancelled)&&(!kind.startsWith('Flix')||i.legs.some(l=>/flix|\bFLX/i.test([l.displayName,l.agencyName].join(' '))))&&(!d||i.legs.some(l=>l.mode===d))) }
 async function combinedTrips(points,start,kind){let beam=[{legs:[],endTime:start,transfers:0,prices:[]}];for(let i=0;i<points.length-1;i++){let next=[];for(const prev of beam){let stamp=new Date(Date.parse(prev.endTime)+(points[i].stay||0)*60000).toISOString();let rows=await planSegment(points[i].p,points[i+1].p,stamp,kind,3);for(const it of rows.slice(0,3)){let wait=points[i].stay?{mode:'WAIT',from:{...points[i].p},to:{...points[i].p},startTime:prev.endTime,endTime:stamp,duration:points[i].stay*60,distance:0}:null;next.push({legs:[...prev.legs,...(wait?[wait]:[]),...it.legs],startTime:prev.startTime||it.startTime,endTime:it.endTime,transfers:prev.transfers+it.transfers+(i?1:0),prices:[...prev.prices,fareFrom(it)]})}}next.sort((a,b)=>Date.parse(a.endTime)-Date.parse(b.endTime));beam=next.slice(0,3);if(!beam.length)break}return beam.map(i=>({...i,_via:points.length-2,_segmentPrices:i.prices,duration:Math.round((Date.parse(i.endTime)-Date.parse(i.startTime))/1000)}))}
 $('when').onchange=resetTravel
 $('plan').onclick=async()=>{
  resetTravel();const id=job,k=$('kind').value,a=routePoints.from,b=routePoints.to;let vias=[],start;
  try{if(!a||!b)throw Error('Start und Ziel aus Liste oder Karte wählen.');vias=validatedVia();start=isoDE($('when').value)}catch(e){$('msg').textContent=e.message;return}
- $('msg').textContent='Suche Routen …';$('plan').disabled=true;
- try{let rows= vias.length?await combinedTrips([{p:a,stay:0},...vias,{p:b,stay:0}],start,k):await planSegment(a,b,start,k);
- if(id!==job)return;
- if(!k&&!vias.length){try{let other=await api('plan',{fromPlace:pointValue(a,true),toPlace:pointValue(b,true),time:start,transitModes:'',directModes:'WALK,BIKE,CAR',detailedLegs:true,numItineraries:3});rows.push(...(other.direct||[]))}catch{}}
- if(id!==job)return;offers=rows.map(i=>buildOffer(i,k)).filter(Boolean);info=offers.length?'Ab '+dateDE(start).replace('T',' · ')+' · '+offers.length+' Routenvorschläge'+(vias.length?' · Teilstrecken einzeln geplant':''):'Keine passende Verbindung in den Fahrplandaten. Anbieter prüfen.'
+ const auto=k==='Bahn zuerst'
+ $('msg').textContent=auto?'Suche zuerst Züge und S-Bahn …':'Suche Routen …';$('plan').disabled=true;
+ const run=mode=>vias.length?combinedTrips([{p:a,stay:0},...vias,{p:b,stay:0}],start,mode):planSegment(a,b,start,mode)
+ let prefix=''
+ try{
+ let mode=auto?'Bahn':k
+ let rows=await run(mode)
+ if(id!==job)return
+ if(auto){
+  rows=rows.filter(it=>it.legs.some(l=>isTrain(l.mode))&&it.legs.every(l=>isTrain(l.mode)||l.mode==='WALK'||l.mode==='WAIT'))
+  if(rows.length)prefix='Bahn zuerst · '
+  else{
+   prefix='Keine Bahnverbindung gefunden · Alternativen · '
+   $('msg').textContent='Keine Bahnverbindung gefunden. Suche Alternativen …'
+   mode='';rows=await run(mode)
+   if(id!==job)return
+  }
+ }
+ if(!mode&&!vias.length){try{let other=await api('plan',{fromPlace:pointValue(a,true),toPlace:pointValue(b,true),time:start,transitModes:'',directModes:'WALK,BIKE,CAR',detailedLegs:true,numItineraries:3});rows.push(...(other.direct||[]))}catch{}}
+ if(id!==job)return;offers=rows.map(i=>buildOffer(i,mode)).filter(Boolean);info=offers.length?prefix+'Ab '+dateDE(start).replace('T',' · ')+' · '+offers.length+' Routenvorschläge'+(vias.length?' · Teilstrecken einzeln geplant':''):'Keine passende Verbindung in den Fahrplandaten. Anbieter prüfen.'
  }catch(e){if(id===job)info='Routenabruf fehlgeschlagen · Datum, Ort oder Verkehrsmittel prüfen.'}finally{$('plan').disabled=false;if(id===job){renderOffers();if(offers.length){rememberRoute(a,b,vias,k);$('items').scrollIntoView({block:'start',behavior:'smooth'})}}}
 }
 
@@ -582,7 +606,7 @@ function historyPoint(p){if(!p||p.name==='Mein Standort')return null;return {nam
 function persistHistory(){try{localStorage.setItem(historyKey,JSON.stringify(historyEntries));localStorage.setItem(historyEnabledKey,String($('saveHistory').checked))}catch{}renderHistory()}
 function renderHistory(){const r=$('routeHistoryItems');r.replaceChildren();if(!historyEntries.length){r.append(node('small','Noch keine gespeicherten Strecken.'));return}for(const [i,h] of historyEntries.entries()){const btn=node('button',h.points.filter(p=>p?.name).map(p=>p.name).join(' → '));btn.style.display='block';btn.style.width='100%';btn.style.textAlign='left';btn.style.margin='5px 0';btn.onclick=()=>loadHistory(i);r.append(btn)}}
 function rememberRoute(a,b,vias,k){if(!$('saveHistory').checked)return;let points=[historyPoint(a),...vias.map(v=>historyPoint(v.p)),historyPoint(b)];if(points.some(p=>!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)))return;const key=JSON.stringify([points.map(p=>[p.id||p.lat,p.lon,p.name]),vias.map(v=>v.stay),k]);historyEntries=historyEntries.filter(x=>x.key!==key);historyEntries.unshift({key,points,stays:vias.map(v=>v.stay),kind:k});historyEntries=historyEntries.slice(0,20);persistHistory()}
-function loadHistory(i){const h=historyEntries[i];if(!h)return;changePage('route');setRoutePoint('from',h.points[0],false);setRoutePoint('to',h.points.at(-1),false);for(let n=1;n<=2;n++){const show=h.points.length>n+1;$('via'+n+'Box').hidden=!show;setRoutePoint('via'+n,show?h.points[n]:null,false);$('stay'+n).value=show?h.stays[n-1]??5:5}$('addVia').disabled=!$('via2Box').hidden;if([...$('kind').options].some(o=>o.value===h.kind))$('kind').value=h.kind;$('when').value=dateDE(Date.now());resetTravel();$('routeHistory').open=false;$('plan').click()}
+function loadHistory(i){const h=historyEntries[i];if(!h)return;changePage('route');setRoutePoint('from',h.points[0],false);setRoutePoint('to',h.points.at(-1),false);for(let n=1;n<=2;n++){const show=h.points.length>n+1;$('via'+n+'Box').hidden=!show;setRoutePoint('via'+n,show?h.points[n]:null,false);$('stay'+n).value=show?h.stays[n-1]??5:5}$('addVia').disabled=!$('via2Box').hidden;if(h.kind&&[...$('kind').options].some(o=>o.value===h.kind))$('kind').value=h.kind;$('when').value=dateDE(Date.now());resetTravel();$('routeHistory').open=false;$('plan').click()}
 $('saveHistory').onchange=()=>{if(!$('saveHistory').checked)historyEntries=[];persistHistory()};$('clearHistory').onclick=()=>{historyEntries=[];persistHistory()};renderHistory();
 
 choose(home);viewport()
