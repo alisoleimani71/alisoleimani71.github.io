@@ -11,3 +11,8 @@
 .note{display:block}.note p{color:#c5d1da;max-width:800px}.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px}.links{display:flex;flex-direction:column;gap:12px;justify-content:center}.links a{color:var(--blue);text-decoration:none}footer{background:#0b223b;color:#91a6b6;text-align:center;padding:22px;font-size:12px}
 @media(max-width:900px){.hero-grid,.two,.contact{grid-template-columns:1fr}.cards,.skill-grid{grid-template-columns:1fr 1fr}.nav nav{display:none}.hero h1{font-size:44px}.facts{border-left:0;padding-left:0}}
 @media(max-width:600px){.container{padding:0 18px}.hero{padding:52px 0}.hero h1{font-size:37px}.quick{gap:18px;flex-wrap:wrap}.cards,.skill-grid{grid-template-columns:1fr}.section{padding:55px 0}.item{grid-template-columns:1fr;gap:4px}.nav{padding:0 18px}}
+
+/* Keep narrow layouts inside the viewport. */
+@media(max-width:900px){.hero-grid,.two,.contact{grid-template-columns:minmax(0,1fr)}.hero-grid>*,.two>*,.contact>*{min-width:0;overflow-wrap:anywhere}.table-wrap{width:100%;max-width:100%;min-width:0}}
+
+@media(max-width:900px){.section h2{overflow-wrap:anywhere}}

@@ -135,3 +135,8 @@ footer{background:#0b1d2a;color:#aab9c3;padding:20px 0;font-size:11px}
   .hero-actions{flex-direction:column}
   .footer-wrap{flex-direction:column}
 }
+
+/* Keep narrow layouts inside the viewport. */
+@media(max-width:900px){.hero-grid,.two-col,.engage-grid,.edu-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}.hero-grid>*,.quick-stats>*{min-width:0;overflow-wrap:anywhere}}
+
+@media(max-width:600px){.vision-grid{grid-template-columns:minmax(0,1fr)}.vision-grid>*{min-width:0;overflow-wrap:anywhere}}

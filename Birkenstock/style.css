@@ -329,3 +329,6 @@ footer{
 .fit,.developing,.gap,.transfer{display:inline-block;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:900}
 .fit{background:#dff2e7;color:#087f4e}.developing{background:#fff4c7;color:#816900}.gap{background:#ffe4df;color:#a03f2f}.transfer{background:#e7edf0;color:#52636c}
 @media(max-width:700px){.requirement-table{min-width:760px}}
+
+/* Keep narrow layouts inside the viewport. */
+@media(max-width:760px){.requirement-table{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto}.requirement-table th,.requirement-table td{min-width:110px}.requirement-table td:nth-child(2){min-width:220px}}

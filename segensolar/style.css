@@ -319,3 +319,6 @@ footer{
 .fit,.developing{display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.05em}
 .fit{background:#dff2e7;color:#087f4e}.developing{background:#fff0c5;color:#8a6510}
 @media(max-width:700px){.requirement-table{display:block;overflow-x:auto;white-space:normal}.application-target{max-width:100%}}
+
+/* Keep narrow layouts inside the viewport. */
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-copy{min-width:0}.hero-copy h1{overflow-wrap:anywhere}}
